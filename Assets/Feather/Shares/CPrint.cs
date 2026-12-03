@@ -1,18 +1,27 @@
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 
-public class CPrint : MonoBehaviour
+public static class CPrint
 {
-
-    void Start()
+    public static void Log(string str)
     {
-        
+        Debug.Log(str);
     }
 
-
-    void Update()
+    public static void Warn(string str)
     {
-        
+        Debug.LogWarning(str);
+    }
+
+    public static void Error(string str)
+    {
+        Debug.LogError(str);
+    }
+
+    public static void NullMessage(GameObject where, string str = "")
+    {
+        string text = where.name + str!= "" ? ": " + str : "";
+
+        Debug.LogError($"[<b><color=#FFFF00>{text}</color></b>] : Null Find.");
     }
 }
