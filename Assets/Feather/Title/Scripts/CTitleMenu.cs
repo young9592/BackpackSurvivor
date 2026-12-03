@@ -11,6 +11,10 @@ public class CTitleMenu : MonoBehaviour
     [SerializeField] private Button _creditBtn;
     [SerializeField] private Button _exitBtn;
 
+    [Header("Panel")]
+    [SerializeField] private GameObject _optionPanel;
+    // TODO : Credit 패널 추가필요
+
     [Header("Mouse Option")]
     [SerializeField] private Camera _camera;
     [SerializeField] private float _maxX = 2f;
@@ -84,6 +88,7 @@ public class CTitleMenu : MonoBehaviour
     private void GameOption()
     {
         CPrint.Log("Game Option Open.");
+        _optionPanel.SetActive(true);
 
     }
 
