@@ -83,6 +83,7 @@ public class CTitleMenu : MonoBehaviour
     private void GameStart()
     {
         CPrint.Log("Game Start.");
+        CSceneFlowManager.Instance.LoadScene(ESceneId.Battle);
     }
 
     private void GameOption()
