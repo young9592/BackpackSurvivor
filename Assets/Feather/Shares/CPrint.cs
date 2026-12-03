@@ -20,7 +20,7 @@ public static class CPrint
 
     public static void NullMessage(GameObject where, string str = "")
     {
-        string text = where.name + str!= "" ? ": " + str : "";
+        string text = where.name + (str != "" ? ": " + str : "");
 
         Debug.LogError($"[<b><color=#FFFF00>{text}</color></b>] : Null Find.");
     }
