@@ -1,4 +1,5 @@
 
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public static class CPrint
@@ -18,10 +19,21 @@ public static class CPrint
         Debug.LogError(str);
     }
 
-    public static void NullMessage(GameObject where, string str = "")
+    public static void NullMessage(Object where, [CallerMemberName] string str = null)
     {
-        string text = where.name + (str != "" ? ": " + str : "");
+        string objName = where != null ? where.name : "Unknown Object";
 
-        Debug.LogError($"[<b><color=#FFFF00>{text}</color></b>] : Null Find.");
+        string text = objName + (!string.IsNullOrEmpty(str) ? ": " + str : "");
+
+        Debug.LogError($"[<b><color=#FFFF00>{text}</color></b>] : Null Find.", where);
+    }
+
+    public static void InvalidData(Object where, [CallerMemberName] string str = null)
+    {
+        string objName = where != null ? where.name : "Unknown Object";
+
+        string text = objName + (!string.IsNullOrEmpty(str) ? ": " + str : "");
+
+        Debug.LogWarning($"[<b><color=#FFFF00>{text}</color></b>] : Invalid Data.", where);
     }
 }

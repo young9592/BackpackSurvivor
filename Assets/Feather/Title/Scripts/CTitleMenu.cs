@@ -37,7 +37,7 @@ public class CTitleMenu : MonoBehaviour
             _camera == null
            )
         {
-            CPrint.NullMessage(gameObject);
+            CPrint.NullMessage(this);
             enabled = false;
             return;
         }
@@ -68,7 +68,7 @@ public class CTitleMenu : MonoBehaviour
     {
         if (_camTr == null)
         {
-            CPrint.NullMessage(gameObject, "MouseMove");
+            CPrint.NullMessage(this);
             enabled = false;
             return;
         }

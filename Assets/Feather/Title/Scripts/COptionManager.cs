@@ -102,7 +102,7 @@ public class COptionManager : MonoBehaviour
             
             )
         {
-            CPrint.NullMessage(gameObject);
+            CPrint.NullMessage(this);
             enabled = false;
             return;
         }

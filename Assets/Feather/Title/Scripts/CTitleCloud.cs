@@ -28,7 +28,7 @@ public class CTitleCloud : MonoBehaviour
             _clouds.Count == 0
            )
         {
-            CPrint.NullMessage(gameObject);
+            CPrint.NullMessage(this);
             enabled = false;
             return;
         }

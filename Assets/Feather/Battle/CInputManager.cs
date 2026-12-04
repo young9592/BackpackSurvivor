@@ -5,14 +5,4 @@ using UnityEngine;
 public class CInputManager : MonoBehaviour
 {
 
-    void Start()
-    {
-        
-    }
-
-
-    void Update()
-    {
-        
-    }
 }
