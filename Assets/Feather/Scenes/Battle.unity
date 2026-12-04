@@ -1138,7 +1138,7 @@ GameObject:
   - component: {fileID: 1077625072}
   - component: {fileID: 1077625073}
   m_Layer: 0
-  m_Name: BattleManager
+  m_Name: GameManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -24,7 +24,7 @@ public class CSceneTransition : MonoBehaviour
             _fadeImage == null
             )
         {
-            CPrint.NullMessage(gameObject);
+            CPrint.NullMessage(this);
             return;
         }
 
@@ -43,7 +43,7 @@ public class CSceneTransition : MonoBehaviour
             _fadeImage == null
             )
         {
-            CPrint.NullMessage(gameObject, "CoFade");
+            CPrint.NullMessage(this);
             yield break;
         }
 

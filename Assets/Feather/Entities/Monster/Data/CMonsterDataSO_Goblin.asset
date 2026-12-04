@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce9d4edc20c50d447990b50350355cdc, type: 3}
+  m_Name: CMonsterDataSO_Goblin
+  m_EditorClassIdentifier: 
+  _id: mon_goblin
+  _name: Goblin
+  _maxBaseHealth: 10
+  _baseDamage: 2
+  _baseDefense: 0
+  _baseMoveSpeed: 2
+  _prefab: {fileID: 1287720034973834353, guid: 900713300f3cd6548afaf30ec3db3e99, type: 3}
+  _monsterTier: 0
