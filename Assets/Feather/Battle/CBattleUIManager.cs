@@ -47,12 +47,22 @@ public class CBattleUIManager : MonoBehaviour
 
     [Header("Enemy Health UI")]
     [SerializeField] private GameObject _enemyHealthPanel;
+    [SerializeField] private Image _enemyHealthFill;
+    [SerializeField] private Image _enemyHealthLost;
+    [SerializeField] private Image _enemyHealthRecover;
+    [SerializeField] private Image _enemyRank;
+    [SerializeField] private List<Sprite> _enemyRankSprites;
 
     [Header("Player Health UI")]
     [SerializeField] private GameObject _playerHealthPanel;
+    [SerializeField] private Image _playerHealthFill;
     #endregion
 
     #region Field
+    private CMonster _currentHitSpecialMonster;
+    private float _remainTime = 0f;
+    private float _remainDelay = 10f;
+
     private RectTransform _toolTipRectTr;
 
     private RectTransform _mainBackpackRectTr;
@@ -60,6 +70,12 @@ public class CBattleUIManager : MonoBehaviour
 
     private CancellationTokenSource _mainCts;
     private CancellationTokenSource _subCts;
+
+    private bool _isReady = false;
+    #endregion
+
+    #region Property
+    public bool IsReady => _isReady;
     #endregion
 
     #region Event
@@ -87,7 +103,14 @@ public class CBattleUIManager : MonoBehaviour
             _mainBackpack == null ||
             _subBackpack == null ||
             _enemyHealthPanel == null ||
-            _playerHealthPanel == null 
+            _enemyHealthFill == null ||
+            _enemyHealthLost == null ||
+            _enemyHealthRecover == null ||
+            _enemyRank == null ||
+            _enemyRankSprites == null ||
+            _enemyRankSprites.Count != 2 ||
+            _playerHealthPanel == null ||
+            _playerHealthFill == null
             )
         {
             CPrint.NullMessage(this);
@@ -115,6 +138,8 @@ public class CBattleUIManager : MonoBehaviour
         _exitPopup.SetActive(false);
         _enemyHealthPanel.SetActive(false);
         _playerHealthPanel.SetActive(false);
+        _mainBackpack.SetActive(false);
+        _subBackpack.SetActive(false);
     }
 
     private void OnDestroy()
@@ -146,6 +171,30 @@ public class CBattleUIManager : MonoBehaviour
         _charSlot02.OnHoverMove -= HoverMoveCharacterSlot;
         _charSlot03.OnHoverMove -= HoverMoveCharacterSlot;
     }
+
+    public void Initialize(CPlayer player)
+    {
+        _playerHealthFill.fillAmount = Mathf.Clamp01(player.CurrentHealth / player.MaxHealth);
+        _playerHealthPanel.SetActive(true);
+        _mainBackpack.SetActive(true);
+        _subBackpack.SetActive(true);
+
+        _isReady = true;
+        CPrint.Ready(this);
+    }
+
+    public void ChangePlayerHealth(CPlayer player)
+    {
+        _playerHealthFill.fillAmount = Mathf.Clamp01(player.CurrentHealth / player.MaxHealth);
+    }
+
+    //TODO: Enemy Health Change
+    public void ChangeEnemyHealth(CMonster monster)
+    {
+
+    }
+
+    #region Choose Character Menu
 
     // Choose Character Menu
     public void OnCharacterSelectMenu(List<CPlayerDataSO> characters)
@@ -233,8 +282,9 @@ public class CBattleUIManager : MonoBehaviour
         _toolTipRectTr.anchoredPosition = localPos + new Vector2(_toolTipRectTr.sizeDelta.x * 8f, -_toolTipRectTr.sizeDelta.y * 8f);
 
     }
+    #endregion
 
-
+    #region Pause Menu
     // Pause Menu
     private void TogglePauseMenu()
     {
@@ -324,6 +374,9 @@ public class CBattleUIManager : MonoBehaviour
 
         _exitPopup.SetActive(false);
     }
+    #endregion
+
+    #region Backpack
 
     // Backpack
     private void ToggleMainBackpack(bool isOpen)
@@ -393,5 +446,6 @@ public class CBattleUIManager : MonoBehaviour
         }
     }
 
+    #endregion
 
 }

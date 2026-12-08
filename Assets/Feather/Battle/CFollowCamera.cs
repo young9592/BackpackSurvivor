@@ -11,23 +11,12 @@ public class CFollowCamera : MonoBehaviour
     #region Field
     private Transform _camTr;
     private Transform _targetTr;
+    private bool _isReady = false;
     #endregion
 
-    private void Awake()
-    {
-        if (_cam == null)
-        {
-            return;
-        }
-
-        if (_target == null)
-        {
-            return;
-        }
-
-        _camTr = _cam.transform;
-        _targetTr = _target.transform;
-    }
+    #region Property
+    public bool IsReady => _isReady;
+    #endregion
 
     public void Initialize(Camera cam, GameObject target)
     {
@@ -36,10 +25,18 @@ public class CFollowCamera : MonoBehaviour
 
         _camTr = _cam.transform;
         _targetTr = _target.transform;
+
+        _isReady = true;
+        CPrint.Ready(this);
     }
 
     private void LateUpdate()
     {
+        if (!_isReady)
+        {
+            return;
+        }
+
         if (_camTr == null || _targetTr == null)
         {
             return;

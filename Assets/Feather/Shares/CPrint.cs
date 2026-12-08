@@ -45,4 +45,28 @@ public static class CPrint
 
         Debug.LogWarning($"[<b><color=#FFFF00>{text}</color></b>] : {why}", where);
     }
+
+    public static void Ready(Object where)
+    {
+        string objName = where != null ? where.name : "Unknown Object";
+
+        CPrint.Log($"[<color=#00FF00>{objName}</color>] is ready.");
+    }
+    
+    public static void Ready(string str)
+    {
+        CPrint.Log($"[<color=#00FF00>{str}</color>] is ready.");
+    }
+    
+    public static void NotReady(Object where)
+    {
+        string objName = where != null ? where.name : "Unknown Object";
+
+        CPrint.Log($"[<color=#FFFF00>{objName}</color>] is not ready.");
+    }
+
+    public static void NotReady(string str)
+    {
+        CPrint.Log($"[<color=#FFFF00>{str}</color>] is not ready.");
+    }
 }

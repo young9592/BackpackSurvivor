@@ -14,6 +14,7 @@ public class CInputManager : MonoBehaviour
     #endregion
 
     #region Field
+    private bool _isReady = false;
     private bool _isMainBackpackOpen = false;
     private bool _isSubBackpackOpen = false;
     private float _moveX = 0f;
@@ -30,6 +31,7 @@ public class CInputManager : MonoBehaviour
     #region Property
     public float MoveX => _moveX;
     public float MoveY => _moveY;
+    public bool IsReady => _isReady;
     public static CInputManager Instance => _instance;
     #endregion
 
@@ -46,7 +48,18 @@ public class CInputManager : MonoBehaviour
 
     private void Update()
     {
+        if (!_isReady)
+        {
+            return;
+        }
+
         PressedKey();
+    }
+    // 게임이 준비되었을 때 호출
+    public void Initialize()
+    {
+        _isReady = true;
+        CPrint.Ready(this);
     }
 
     private void PressedKey()
