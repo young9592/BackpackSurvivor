@@ -385,6 +385,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6359194998887857574}
   - component: {fileID: 2715122274148141178}
+  - component: {fileID: -6709722822925195754}
+  - component: {fileID: 7795450762990957564}
   m_Layer: 0
   m_Name: Mage
   m_TagString: Untagged
@@ -3539,6 +3541,65 @@ MonoBehaviour:
   - {fileID: 7400000, guid: 4c70df3312bb83346a1bf065b30d3467, type: 2}
   - {fileID: 7400000, guid: 1ef525d53ae254f7d82ef364ced85490, type: 2}
   - {fileID: 7400000, guid: fabe4f140fdb9cb448bc941c7c93e8b6, type: 2}
+--- !u!114 &-6709722822925195754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 662967088503014318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc4f14bd0a8725c4db8d1f696af040b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _entityDataSO: {fileID: 11400000, guid: 5fea5aa5b6d5f9d459227b768dc289da, type: 2}
+  _entityVisual: {fileID: 7795450762990957564}
+  _spum: {fileID: 2715122274148141178}
+  _currentHealth: 0
+  _isDead: 0
+--- !u!114 &7795450762990957564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 662967088503014318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b71fde2dfc6ba784487352d89a5a9f5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bodyRoot: {fileID: 4443512357432230693}
+  _sprites:
+  - {fileID: 138383363896517738}
+  - {fileID: 2872643534484111418}
+  - {fileID: 3428542872454184022}
+  - {fileID: 6339892320548987372}
+  - {fileID: 3336509407479688629}
+  - {fileID: 8716779719493031606}
+  - {fileID: 2818767153253106576}
+  - {fileID: 7602994670749303295}
+  - {fileID: 7981715608764704315}
+  - {fileID: 8818879579838264999}
+  - {fileID: 279084964245846584}
+  - {fileID: 8710845562909089225}
+  - {fileID: 1194845919795685095}
+  - {fileID: 1270864967734822275}
+  - {fileID: 6917067917109386312}
+  - {fileID: 982767170459239428}
+  - {fileID: 137159834554649718}
+  - {fileID: 6722763872370535420}
+  - {fileID: 2114697838841746892}
+  - {fileID: 7377209697076021205}
+  - {fileID: 3923269242871074829}
+  - {fileID: 1383214830516044544}
+  - {fileID: 775104457033126571}
+  - {fileID: 7561168154804303097}
+  - {fileID: 8770568242393586465}
+  - {fileID: 3291987536453958606}
+  - {fileID: 5223904796295372123}
+  - {fileID: 4416303972432227437}
 --- !u!1 &1346013930162138226
 GameObject:
   m_ObjectHideFlags: 0
