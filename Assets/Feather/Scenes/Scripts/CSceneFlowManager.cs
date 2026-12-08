@@ -24,6 +24,7 @@ public class CSceneFlowManager : MonoBehaviour
     #endregion
 
     #region Property
+    public bool IsLoading => _isLoading;
     public static CSceneFlowManager Instance => _instance;
     #endregion
 
@@ -119,6 +120,8 @@ public class CSceneFlowManager : MonoBehaviour
             yield return _transition.CoFade(1f, _fadeDuration);
         }
 
+        CPrint.Log("Fade Out Completed.");
+
         AsyncOperation op = SceneManager.LoadSceneAsync(sceneName);
 
         op.allowSceneActivation = false;
@@ -136,6 +139,8 @@ public class CSceneFlowManager : MonoBehaviour
         {
             yield return _transition.CoFade(0f, _fadeDuration);
         }
+
+        CPrint.Log("Fade In Completed.");
 
         SetSceneCursor();
 

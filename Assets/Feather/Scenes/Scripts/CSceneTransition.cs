@@ -40,7 +40,8 @@ public class CSceneTransition : MonoBehaviour
     {
         if (
             _fadeGroup == null ||
-            _fadeImage == null
+            _fadeImage == null ||
+            _mat == null
             )
         {
             CPrint.NullMessage(this);

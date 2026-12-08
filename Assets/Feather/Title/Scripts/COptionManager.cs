@@ -78,6 +78,12 @@ public class COptionManager : MonoBehaviour
     private const float MIN_SENSITIVE = 1f;
 
     private GameOptionData _gameOptionData = new();
+    private static COptionManager _instance;
+    #endregion
+
+    #region Property
+    public static COptionManager Instance => _instance;
+    public bool OptionPanelOpen => _totalPanel.activeSelf;
     #endregion
 
     private void Awake()
@@ -107,6 +113,13 @@ public class COptionManager : MonoBehaviour
             return;
         }
 
+        if (_instance != null && _instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        _instance = this;
 
         _exitBtn.onClick.AddListener(OnExitOption);
         _applyBtn.onClick.AddListener(OnApplySetting);
@@ -141,10 +154,17 @@ public class COptionManager : MonoBehaviour
         _graphicDropdown.value = _gameOptionData.QualityLevel;
         _fullScreenToggle.isOn = _gameOptionData.IsFullScreen;
     }
-
-    private void OnExitOption()
+    public void OnEnterOption()
+    {
+        _totalPanel.SetActive(true);
+    }
+    public void OnExitOption()
     {
         _totalPanel.SetActive(false);
+    }
+    public void OnToggleOptionPanel()
+    {
+        _totalPanel.SetActive(!_totalPanel.activeSelf);
     }
 
     private void OnSoundTap(bool isOn)

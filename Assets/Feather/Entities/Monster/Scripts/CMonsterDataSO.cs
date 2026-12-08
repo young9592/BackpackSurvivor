@@ -14,4 +14,8 @@ public class CMonsterDataSO : CEntityDataSO
 	[Header("Monster Tier")]
 	[SerializeField] private EMonsterTier _monsterTier = EMonsterTier.Normal;
 	#endregion
+
+	#region Property
+	public EMonsterTier MonsterTier => _monsterTier;
+	#endregion
 }

@@ -36,4 +36,13 @@ public static class CPrint
 
         Debug.LogWarning($"[<b><color=#FFFF00>{text}</color></b>] : Invalid Data.", where);
     }
+
+    public static void CancleToken(Object where, string why, [CallerMemberName] string str = null)
+    {
+        string objName = where != null ? where.name : "Unknown Object";
+
+        string text = objName + (!string.IsNullOrEmpty(str) ? ": " + str : "");
+
+        Debug.LogWarning($"[<b><color=#FFFF00>{text}</color></b>] : {why}", where);
+    }
 }
