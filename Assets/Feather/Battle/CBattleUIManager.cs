@@ -59,7 +59,7 @@ public class CBattleUIManager : MonoBehaviour
     #endregion
 
     #region Field
-    private CMonster _currentHitSpecialMonster;
+    private CMonster _currentHitMonster;
     private float _remainTime = 0f;
     private float _remainDelay = 10f;
 

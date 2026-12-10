@@ -3,9 +3,13 @@ using UnityEngine;
 public class CItem
 {
     #region Inspector
-    private CItemDataSO _itemDataSO;
-    private int _mergeLevel = 1;
-    private Vector2Int _gridPos;
+    [Header("ItemDataSO")]
+    [SerializeField] private CItemDataSO _itemDataSO;
+
+    [Header("ItemState")]
+    [SerializeField] private int _mergeLevel = 1;
+    [SerializeField] private string _containerId;
+    [SerializeField] private Vector2Int _itemPos;
     #endregion
 
     #region Field
@@ -19,7 +23,8 @@ public class CItem
     public int MergeLevel => _mergeLevel;
     public int CurrentDamage => _currentDamage;
     public float CurrentDelay => _currentDelay;
-    public Vector2Int GridPos => _gridPos;
+    public Vector2Int ItemPos => _itemPos;
+    public string ContainerId => _containerId;
     #endregion
 
     public CItem(CItemDataSO itemDataSO)
@@ -39,12 +44,26 @@ public class CItem
         SetCurrentState();
     }
 
-    // 인벤토리에 아이템을 놓았을 때 놓을수 있는지 검사후 배치
-    public bool TrySetGridPos(Vector2Int gridPos)
+    // 아이템 위치 지정
+    public void SetItemPos(Vector2Int itemPos)
     {
-        return false;
+        _itemPos = itemPos;
     }
 
+    public void ClearPos()
+    {
+        _itemPos = new Vector2Int(-1, -1);
+    }
+
+    public void SetContainerId(string containerId)
+    {
+        _containerId = containerId;
+    }
+
+    public void ClearContainerId()
+    {
+        _containerId = "None";
+    }
     // 쿨타임이 돌았을 때 아이템 사용하기
     public bool TryUseItem()
     {
