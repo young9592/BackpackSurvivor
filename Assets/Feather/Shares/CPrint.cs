@@ -69,4 +69,24 @@ public static class CPrint
     {
         CPrint.Log($"[<color=#FFFF00>{str}</color>] is not ready.");
     }
+
+    public static void InputItem(string str)
+    {
+        CPrint.Log($"Item: [<color=#00FF00>{str}</color>], Input succeed.");
+    }
+
+    public static void OutputItem(string str)
+    {
+        CPrint.Log($"Item: [<color=#00FF00>{str}</color>], Output succeed.");
+    }
+
+    public static void Find(string str)
+    {
+        CPrint.Log($"[<color=#00FF00>{str}</color>] found.");
+    }
+
+    public static void NotFind(string str)
+    {
+        CPrint.Log($"[<color=#FFFF00>{str}</color>] not found.");
+    }
 }
