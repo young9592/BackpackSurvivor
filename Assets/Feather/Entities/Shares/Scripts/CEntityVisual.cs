@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class CEntityVisual : MonoBehaviour
@@ -8,6 +10,10 @@ public class CEntityVisual : MonoBehaviour
 
     [Header("Sprites")]
     [SerializeField] private SpriteRenderer[] _sprites;
+    #endregion
+
+    #region Field
+    private Coroutine _hitEffectCoroutine;
     #endregion
 
     [ContextMenu("Auto Find Sprites")]
@@ -42,6 +48,42 @@ public class CEntityVisual : MonoBehaviour
             return;
         }
 
+        if (_hitEffectCoroutine != null)
+        {
+            return;
+        }
 
+        _hitEffectCoroutine = StartCoroutine(HitEffectAnimation());
+    }
+
+    private IEnumerator HitEffectAnimation()
+    {
+        Color[] _initColor = new Color[_sprites.Length];
+
+        for (int i = 0; i < _sprites.Length; i++)
+        {
+            if (_sprites == null)
+            {
+                continue;
+            }
+            _initColor[i] = _sprites[i].color;
+            _sprites[i].color = Color.red;
+        }
+        
+        yield return new WaitForSeconds(0.2f);
+
+        for (int i = 0; i < _sprites.Length; i++)
+        {
+            if (_sprites == null)
+            {
+                continue;
+            }
+
+            _sprites[i].color = _initColor[i];
+        }
+
+
+
+        _hitEffectCoroutine = null;
     }
 }

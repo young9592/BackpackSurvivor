@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class CPlayer : CEntity
@@ -10,6 +11,12 @@ public class CPlayer : CEntity
     private Transform _tr;
     private PlayerState _currentState = PlayerState.IDLE;
     private bool _isReady = false;
+    private bool _isInvincibility = false;
+    private float _nextInvincibleTime = 0f;
+    #endregion
+
+    #region Event
+    public event Action<CPlayer> OnChangedHealth;
     #endregion
 
     #region Property
@@ -32,6 +39,7 @@ public class CPlayer : CEntity
         }
 
         Move();
+        CheckInvincible();
     }
 
     public void Initialize(CPlayerDataSO dataSO)
@@ -50,6 +58,11 @@ public class CPlayer : CEntity
         if (CInputManager.Instance == null)
         {
             CPrint.NullMessage(this);
+            return;
+        }
+
+        if (_isDead)
+        {
             return;
         }
 
@@ -84,6 +97,52 @@ public class CPlayer : CEntity
         {
             _currentState = nextState;
             _spum.PlayAnimation(nextState, 0);
+        }
+    }
+
+    private void TakeDamage(int damage)
+    {
+        _currentHealth -= damage;
+        _currentHealth = Mathf.Max(0, _currentHealth);
+
+        _entityVisual.HitEffect();
+
+        OnChangedHealth?.Invoke(this);
+
+        if (_currentHealth <= 0 && !_isDead)
+        {
+            _isDead = true;
+            _spum.PlayAnimation(PlayerState.DEATH, 0);
+        }
+    }
+
+    private void CheckInvincible()
+    {
+        if (_isInvincibility)
+        {
+            if (_nextInvincibleTime <= Time.time)
+            {
+                _isInvincibility = false;
+            }
+        }
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (_isInvincibility)
+        {
+            return;
+        }
+
+        if (other.gameObject.layer == LayerMask.NameToLayer("Monster"))
+        {
+
+            CMonster monster = other.gameObject.GetComponent<CMonster>();
+            int damage = monster.Damage;
+
+            _isInvincibility = true;
+            _nextInvincibleTime = Time.time + ((CPlayerDataSO)_entityDataSO).BaseInvincibilityDuration;
+            TakeDamage(damage);
         }
     }
 }
