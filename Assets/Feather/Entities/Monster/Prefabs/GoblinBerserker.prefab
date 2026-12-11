@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2838048916210753951}
   - component: {fileID: 4067620160008238237}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: PivotBack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -55,7 +55,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5616597338726343053}
   - component: {fileID: 3165925276729438919}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: 20_L_Arm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -141,7 +141,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4754062651362439673}
   - component: {fileID: 7766326426466402309}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: _12R_Foot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +225,7 @@ GameObject:
   m_Component:
   - component: {fileID: 852484223933006875}
   - component: {fileID: 8069997592056920412}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Back
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -309,7 +309,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5214242766177536143}
   - component: {fileID: 4590068057640488383}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: 6_FaceHair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -393,7 +393,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8305268629233352061}
   - component: {fileID: 3164676435069809139}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: PivotFront
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -438,7 +438,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3483775400893628810}
   - component: {fileID: 3881800905177086858}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -524,7 +524,10 @@ GameObject:
   m_Component:
   - component: {fileID: 2315714469630947658}
   - component: {fileID: 4670432716655960743}
-  m_Layer: 0
+  - component: {fileID: 440551447604308785}
+  - component: {fileID: -4089090266388362102}
+  - component: {fileID: 1364776329923429288}
+  m_Layer: 6
   m_Name: GoblinBerserker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -539,14 +542,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 925178572960531654}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.008726557, z: -0, w: 0.9999619}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2620414845165644381}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 1, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4670432716655960743
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3588,6 +3591,86 @@ MonoBehaviour:
   - {fileID: 7400000, guid: 4c70df3312bb83346a1bf065b30d3467, type: 2}
   - {fileID: 7400000, guid: 1ef525d53ae254f7d82ef364ced85490, type: 2}
   - {fileID: 7400000, guid: fabe4f140fdb9cb448bc941c7c93e8b6, type: 2}
+--- !u!114 &440551447604308785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 925178572960531654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d97124a842a03d74ea54ff62230bf95b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _entityDataSO: {fileID: 11400000, guid: 255a94a5900e3974084b69ff8117b79a, type: 2}
+  _entityVisual: {fileID: -4089090266388362102}
+  _spum: {fileID: 4670432716655960743}
+  _currentHealth: 0
+  _isDead: 0
+--- !u!114 &-4089090266388362102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 925178572960531654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b71fde2dfc6ba784487352d89a5a9f5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bodyRoot: {fileID: 2620414845165644381}
+  _sprites:
+  - {fileID: 8069997592056920412}
+  - {fileID: 3881800905177086858}
+  - {fileID: 1160372883276744876}
+  - {fileID: 4274970091333117911}
+  - {fileID: 8344389710696643178}
+  - {fileID: 8383942896459126741}
+  - {fileID: 4590068057640488383}
+  - {fileID: 4223397735978784883}
+  - {fileID: 6876700680514155185}
+  - {fileID: 6499967374990470827}
+  - {fileID: 8450769757435960304}
+  - {fileID: 4579328802089791901}
+  - {fileID: 1143288342133708621}
+  - {fileID: 3165925276729438919}
+  - {fileID: 5823658695778942764}
+  - {fileID: 6619660030380486974}
+  - {fileID: 3928171259382815205}
+  - {fileID: 3167814805700434133}
+  - {fileID: 6107168566323684996}
+  - {fileID: 1881413065837335044}
+  - {fileID: 3041170309798620058}
+  - {fileID: 2581609685527796433}
+  - {fileID: 66142161481216260}
+  - {fileID: 7766326426466402309}
+  - {fileID: 8093680110934144403}
+  - {fileID: 9051034563477976966}
+  - {fileID: 1563814109106673165}
+  - {fileID: 5497411962825378073}
+--- !u!135 &1364776329923429288
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 925178572960531654}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0.3, z: 0}
 --- !u!1 &1154518813790423917
 GameObject:
   m_ObjectHideFlags: 0
@@ -3598,7 +3681,7 @@ GameObject:
   m_Component:
   - component: {fileID: 581442105843818257}
   - component: {fileID: 9051034563477976966}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: _3L_Foot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3681,7 +3764,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 435282109452355685}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_RClose
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3714,7 +3797,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3210580789896593014}
   - component: {fileID: 1182200458984918506}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: PivotFront
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3760,7 +3843,7 @@ GameObject:
   - component: {fileID: 6811360521517833286}
   - component: {fileID: 4223397735978784883}
   - component: {fileID: 3339687798736981882}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Back
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3855,7 +3938,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6726111341054688264}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_RCArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3887,7 +3970,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9143295278697656533}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_LArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3923,7 +4006,7 @@ GameObject:
   - component: {fileID: 4639974158142655698}
   - component: {fileID: 1446873351218153944}
   - component: {fileID: 4985187696763000551}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4019,7 +4102,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2850141641164316721}
   - component: {fileID: 4274970091333117911}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BodyArmor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4103,7 +4186,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1981782303113474004}
   - component: {fileID: 2549413994548885505}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: PivotFront
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4147,7 +4230,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2520946768475979120}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_RFoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4180,7 +4263,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4329510870613551545}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_Helmet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4213,7 +4296,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8475206707844562457}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_Arm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4245,7 +4328,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3631496745125580723}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_Shoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4279,7 +4362,7 @@ GameObject:
   - component: {fileID: 1727858780618432496}
   - component: {fileID: 8450769757435960304}
   - component: {fileID: 4404269318985855312}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4375,7 +4458,7 @@ GameObject:
   m_Component:
   - component: {fileID: 344402255484125741}
   - component: {fileID: 8107184626599911778}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BodySet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4419,7 +4502,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8380508433772628492}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_LCloth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4451,7 +4534,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2872722139706110744}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4484,7 +4567,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7142582539121611503}
   - component: {fileID: 66142161481216260}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: R_Shield
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4567,7 +4650,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1238534249357239229}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_Arm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4600,7 +4683,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2165960255597733794}
   - component: {fileID: 7369547902045501914}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5164,7 +5247,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7848333087601997727}
   - component: {fileID: 2591734793651774741}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: PivotBack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5208,7 +5291,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3336386208074920747}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_LEye
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5241,7 +5324,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9080087974705415082}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_LCArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5273,7 +5356,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7018032113426339178}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5305,7 +5388,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8216849277218269845}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_Hair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5337,7 +5420,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2018137092166542393}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ArmL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5370,7 +5453,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4590716998421890088}
   - component: {fileID: 8344389710696643178}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: 7_Hair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5453,7 +5536,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7461116627492495194}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_Weapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5486,7 +5569,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5379263610282027479}
   - component: {fileID: 8093680110934144403}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: _11R_Cloth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5569,7 +5652,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5448224994705842548}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_Shield
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5603,7 +5686,7 @@ GameObject:
   - component: {fileID: 6765498846690553405}
   - component: {fileID: 5755999017706026435}
   - component: {fileID: 7743553192715441167}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5699,7 +5782,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4257574113648305218}
   - component: {fileID: 5823658695778942764}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: 21_LCArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5784,7 +5867,7 @@ GameObject:
   - component: {fileID: 2620414845165644381}
   - component: {fileID: 4878680515379470389}
   - component: {fileID: 6588214204449538075}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: UnitRoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5850,7 +5933,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7758886514031980007}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_RArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5884,7 +5967,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4233820218576773179}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_RCloth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5916,7 +5999,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4722567011522489123}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_LFoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5949,7 +6032,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7290217600029734885}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: HeadSet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5981,7 +6064,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1792506330731868772}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6018,7 +6101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4907896285147906759}
   - component: {fileID: 6107168566323684996}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: -20_R_Arm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6103,7 +6186,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 13451793490060081}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_ClothBody
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6135,7 +6218,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6866142183265787173}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_LClose
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6168,7 +6251,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2790762861646656053}
   - component: {fileID: 5497411962825378073}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6252,7 +6335,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3146181884283975808}
   - component: {fileID: 1881413065837335044}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: -19_RCArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6335,7 +6418,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7887979427167325712}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_REye
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6369,7 +6452,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8882908957950456398}
   - component: {fileID: 1143288342133708621}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: '12_Helmet2 '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6454,7 +6537,7 @@ GameObject:
   - component: {fileID: 7773924474078584866}
   - component: {fileID: 6499967374990470827}
   - component: {fileID: 6542287106704641661}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Back
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6549,7 +6632,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6566169242469756190}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_Back
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6581,7 +6664,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 520907986680956181}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_Weapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6615,7 +6698,7 @@ GameObject:
   - component: {fileID: 1519354671726496085}
   - component: {fileID: 6876700680514155185}
   - component: {fileID: 1386544932386082902}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6711,7 +6794,7 @@ GameObject:
   m_Component:
   - component: {fileID: 142976177473667456}
   - component: {fileID: 3167814805700434133}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: L_Shield
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6795,7 +6878,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2577169543369508329}
   - component: {fileID: 1160372883276744876}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ClothBody
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6878,7 +6961,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2451067149160552551}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ArmSet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6911,7 +6994,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1151643721530581943}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_Shield
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6943,7 +7026,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6327199367150274783}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_Mustache
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6976,7 +7059,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7048932291180069388}
   - component: {fileID: 6619660030380486974}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: 25_L_Shoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7059,7 +7142,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7714079067969661025}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_Eye
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7094,7 +7177,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1520428203344110421}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7130,7 +7213,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8020332350994435670}
   - component: {fileID: 3041170309798620058}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: -15_R_Shoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7214,7 +7297,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8185467013281895540}
   - component: {fileID: 1563814109106673165}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: _2L_Cloth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7299,7 +7382,7 @@ GameObject:
   - component: {fileID: 6635491150501870118}
   - component: {fileID: 8383942896459126741}
   - component: {fileID: 2081023209441142373}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: 5_Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7433,7 +7516,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5702081297246919803}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ArmR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7466,7 +7549,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6227608210303128313}
   - component: {fileID: 4579328802089791901}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: 11_Helmet1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7549,7 +7632,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6193757168708740846}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_ArmorBody
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7582,7 +7665,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7131082826518537130}
   - component: {fileID: 3928171259382815205}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: L_Weapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7665,7 +7748,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3997137018141825385}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: P_Shoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7698,7 +7781,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3000490233379053271}
   - component: {fileID: 8908792799423792068}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: PivotFront
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7743,7 +7826,7 @@ GameObject:
   m_Component:
   - component: {fileID: 873897031552381929}
   - component: {fileID: 2581609685527796433}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: R_Weapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}

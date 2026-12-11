@@ -49,7 +49,7 @@ public class CTile : MonoBehaviour
         if (other.gameObject.layer == LayerMask.NameToLayer(_targetLayer))
         {
             _once = true;
-            CPrint.Find("Trigger");
+            CPrint.Find($"{gameObject.name} Trigger");
             TileMapTrigger?.Invoke(this);
         }
     }

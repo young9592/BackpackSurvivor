@@ -37,6 +37,10 @@ public class CBattleUIManager : MonoBehaviour
     [SerializeField] private GameObject _charTooltipPanel;
     [SerializeField] private TextMeshProUGUI _charTooltipText;
 
+    [Header("GameOver Popup")]
+    [SerializeField] private GameObject _gameoverPanel;
+    [SerializeField] private Button _gotoMainMenuButton;
+
     [Header("MainBackpack")]
     [SerializeField] private GameObject _mainBackpack;
     [SerializeField] private float _desireInX = 415f;
@@ -100,6 +104,8 @@ public class CBattleUIManager : MonoBehaviour
             _charSlot03 == null ||
             _charTooltipPanel == null ||
             _charTooltipText == null ||
+            _gameoverPanel == null ||
+            _gotoMainMenuButton == null ||
             _mainBackpack == null ||
             _subBackpack == null ||
             _enemyHealthPanel == null ||
@@ -133,6 +139,8 @@ public class CBattleUIManager : MonoBehaviour
         _exitNoButton.onClick.AddListener(OnGameExitNoButton);
 
         _toolTipRectTr = _charTooltipPanel.GetComponent<RectTransform>();
+
+        _gotoMainMenuButton.onClick.AddListener(OnGameExitYesButton);
 
         _pauseMenu.SetActive(false);
         _exitPopup.SetActive(false);
@@ -185,13 +193,18 @@ public class CBattleUIManager : MonoBehaviour
 
     public void ChangePlayerHealth(CPlayer player)
     {
-        _playerHealthFill.fillAmount = Mathf.Clamp01(player.CurrentHealth / player.MaxHealth);
+        _playerHealthFill.fillAmount = Mathf.Clamp01( (float)player.CurrentHealth / (float)player.MaxHealth);
     }
 
     //TODO: Enemy Health Change
     public void ChangeEnemyHealth(CMonster monster)
     {
 
+    }
+
+    public void ToggleGameOverPanel(bool toggle)
+    {
+        _gameoverPanel.SetActive(toggle);
     }
 
     #region Choose Character Menu
