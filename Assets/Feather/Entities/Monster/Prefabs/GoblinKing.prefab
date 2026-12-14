@@ -6398,6 +6398,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _bodyRoot: {fileID: 7286739443789954026}
+  _material: {fileID: -876546973899608171, guid: 94fd01b2d2199c84b90a22243020a335, type: 3}
   _sprites:
   - {fileID: 2645489700571958555}
   - {fileID: 3077872486424919401}

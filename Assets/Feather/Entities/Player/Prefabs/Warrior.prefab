@@ -3730,6 +3730,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _bodyRoot: {fileID: 4062590047745603809}
+  _material: {fileID: 2100000, guid: 5f4b25c626cc8aa45aca047641bc4a65, type: 2}
   _sprites: []
 --- !u!54 &5418307244838168054
 Rigidbody:
