@@ -394,7 +394,6 @@ GameObject:
   - component: {fileID: 147309842}
   - component: {fileID: 147309845}
   - component: {fileID: 147309844}
-  - component: {fileID: 147309846}
   - component: {fileID: 147309847}
   m_Layer: 0
   m_Name: Tile (9)
@@ -468,27 +467,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 147309841}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!65 &147309846
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 147309841}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 10, y: 3, z: 10}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &147309847
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -503,7 +481,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tilePos: {x: 1, y: -1}
   _targetLayer: Player
-  _oneTileSize: 10
 --- !u!1 &152057461
 GameObject:
   m_ObjectHideFlags: 0
@@ -3766,7 +3743,6 @@ GameObject:
   - component: {fileID: 1008956779}
   - component: {fileID: 1008956782}
   - component: {fileID: 1008956781}
-  - component: {fileID: 1008956783}
   - component: {fileID: 1008956784}
   m_Layer: 0
   m_Name: Tile (7)
@@ -3840,27 +3816,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1008956778}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!65 &1008956783
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1008956778}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 10, y: 3, z: 10}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1008956784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3875,7 +3830,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tilePos: {x: -1, y: -1}
   _targetLayer: Player
-  _oneTileSize: 10
 --- !u!1 &1030934677
 GameObject:
   m_ObjectHideFlags: 0
@@ -3923,7 +3877,6 @@ GameObject:
   - component: {fileID: 1031808004}
   - component: {fileID: 1031808007}
   - component: {fileID: 1031808006}
-  - component: {fileID: 1031808008}
   - component: {fileID: 1031808009}
   m_Layer: 0
   m_Name: Tile (1)
@@ -3997,27 +3950,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1031808003}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!65 &1031808008
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1031808003}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 10, y: 3, z: 10}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1031808009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4032,7 +3964,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tilePos: {x: -1, y: 1}
   _targetLayer: Player
-  _oneTileSize: 10
 --- !u!1 &1037196303
 GameObject:
   m_ObjectHideFlags: 0
@@ -4044,7 +3975,6 @@ GameObject:
   - component: {fileID: 1037196307}
   - component: {fileID: 1037196306}
   - component: {fileID: 1037196305}
-  - component: {fileID: 1037196308}
   - component: {fileID: 1037196309}
   m_Layer: 0
   m_Name: Tile (5)
@@ -4118,27 +4048,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 872549542}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1037196308
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1037196303}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 10, y: 3, z: 10}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1037196309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4153,7 +4062,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tilePos: {x: 0, y: 0}
   _targetLayer: Player
-  _oneTileSize: 10
 --- !u!1 &1053669506
 GameObject:
   m_ObjectHideFlags: 0
@@ -4360,6 +4268,7 @@ MonoBehaviour:
   _followCamera: {fileID: 1312284358}
   _inputManager: {fileID: 84324394}
   _monsterFactory: {fileID: 1104849628}
+  _fieldTileManager: {fileID: 1163639466}
   _characters:
   - {fileID: 11400000, guid: 5ad9a08ba0523754993386bcfa7b0e71, type: 2}
   - {fileID: 11400000, guid: 1698a2877884a6f488838d6c02511d1a, type: 2}
@@ -4517,6 +4426,8 @@ MonoBehaviour:
   - {fileID: 1008956784}
   - {fileID: 1647876879}
   - {fileID: 147309847}
+  _playerTr: {fileID: 0}
+  _oneTileSize: 10
 --- !u!1 &1176470406
 GameObject:
   m_ObjectHideFlags: 0
@@ -4656,7 +4567,6 @@ GameObject:
   - component: {fileID: 1238289211}
   - component: {fileID: 1238289214}
   - component: {fileID: 1238289213}
-  - component: {fileID: 1238289215}
   - component: {fileID: 1238289216}
   m_Layer: 0
   m_Name: Tile (3)
@@ -4730,27 +4640,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1238289210}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!65 &1238289215
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1238289210}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 10, y: 3, z: 10}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1238289216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4765,7 +4654,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tilePos: {x: 1, y: 1}
   _targetLayer: Player
-  _oneTileSize: 10
 --- !u!1 &1286676814
 GameObject:
   m_ObjectHideFlags: 0
@@ -5465,7 +5353,6 @@ GameObject:
   - component: {fileID: 1506888824}
   - component: {fileID: 1506888827}
   - component: {fileID: 1506888826}
-  - component: {fileID: 1506888828}
   - component: {fileID: 1506888829}
   m_Layer: 0
   m_Name: Tile (6)
@@ -5539,27 +5426,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1506888823}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!65 &1506888828
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1506888823}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 10, y: 3, z: 10}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1506888829
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5574,7 +5440,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tilePos: {x: 1, y: 0}
   _targetLayer: Player
-  _oneTileSize: 10
 --- !u!1 &1510986218
 GameObject:
   m_ObjectHideFlags: 0
@@ -6131,7 +5996,6 @@ GameObject:
   - component: {fileID: 1647876874}
   - component: {fileID: 1647876877}
   - component: {fileID: 1647876876}
-  - component: {fileID: 1647876878}
   - component: {fileID: 1647876879}
   m_Layer: 0
   m_Name: Tile (8)
@@ -6205,27 +6069,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1647876873}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!65 &1647876878
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1647876873}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 10, y: 3, z: 10}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1647876879
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6240,7 +6083,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tilePos: {x: 0, y: -1}
   _targetLayer: Player
-  _oneTileSize: 10
 --- !u!1 &1680553242
 GameObject:
   m_ObjectHideFlags: 0
@@ -7159,7 +7001,6 @@ GameObject:
   - component: {fileID: 1851883341}
   - component: {fileID: 1851883344}
   - component: {fileID: 1851883343}
-  - component: {fileID: 1851883345}
   - component: {fileID: 1851883346}
   m_Layer: 0
   m_Name: Tile (2)
@@ -7233,27 +7074,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1851883340}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!65 &1851883345
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1851883340}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 10, y: 3, z: 10}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1851883346
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7268,7 +7088,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tilePos: {x: 0, y: 1}
   _targetLayer: Player
-  _oneTileSize: 10
 --- !u!1 &1863632804
 GameObject:
   m_ObjectHideFlags: 0
@@ -7414,7 +7233,6 @@ GameObject:
   - component: {fileID: 1871246610}
   - component: {fileID: 1871246613}
   - component: {fileID: 1871246612}
-  - component: {fileID: 1871246614}
   - component: {fileID: 1871246615}
   m_Layer: 0
   m_Name: Tile (4)
@@ -7488,27 +7306,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1871246609}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!65 &1871246614
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1871246609}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 10, y: 3, z: 10}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1871246615
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7523,7 +7320,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tilePos: {x: -1, y: 0}
   _targetLayer: Player
-  _oneTileSize: 10
 --- !u!1 &1875316484
 GameObject:
   m_ObjectHideFlags: 0
