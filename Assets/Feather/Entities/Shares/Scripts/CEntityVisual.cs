@@ -1,6 +1,6 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 public class CEntityVisual : MonoBehaviour
 {
@@ -8,13 +8,28 @@ public class CEntityVisual : MonoBehaviour
     [Header("Body Root")]
     [SerializeField] private Transform _bodyRoot;
 
+    [Header("HitShader")]
+    [SerializeField] private Material _material;
+
     [Header("Sprites")]
     [SerializeField] private SpriteRenderer[] _sprites;
     #endregion
 
     #region Field
-    private Coroutine _hitEffectCoroutine;
+    private MaterialPropertyBlock _propertyBlock;
+    private static Material _hitEffect;
+    private string _triggerName = "_LastHitTime";
+    private int _triggerId;
     #endregion
+
+    private void Awake()
+    {
+        _propertyBlock = new MaterialPropertyBlock();
+        _triggerId = Shader.PropertyToID(_triggerName);
+
+        AutoFindSprites();
+        SetHitEffectMaterials();
+    }
 
     [ContextMenu("Auto Find Sprites")]
     private void AutoFindSprites()
@@ -30,6 +45,29 @@ public class CEntityVisual : MonoBehaviour
         CPrint.Ready(this);
     }
 
+    private void SetHitEffectMaterials()
+    {
+        if (_hitEffect == null)
+        {
+            _hitEffect = _material;
+        }
+
+        for (int i = 0; i < _sprites.Length; i++)
+        {
+            if (_sprites[i] == null)
+            {
+                continue;
+            }
+
+            if (_sprites[i].name == "Shadow")
+            {
+                continue;
+            }
+
+            _sprites[i].material = _hitEffect;
+        }
+    }
+
     public void SetFlipX(bool filp)
     {
         Vector3 scale = _bodyRoot.localScale;
@@ -37,8 +75,6 @@ public class CEntityVisual : MonoBehaviour
         scale.x = filp ? -absX : absX;
         _bodyRoot.localScale = scale;
     }
-
-    // TODO: 쉐이더를 통한 피격 이펙트 구현 필요
 
     public void HitEffect()
     {
@@ -48,42 +84,21 @@ public class CEntityVisual : MonoBehaviour
             return;
         }
 
-        if (_hitEffectCoroutine != null)
-        {
-            return;
-        }
-
-        _hitEffectCoroutine = StartCoroutine(HitEffectAnimation());
-    }
-
-    private IEnumerator HitEffectAnimation()
-    {
-        Color[] _initColor = new Color[_sprites.Length];
-
         for (int i = 0; i < _sprites.Length; i++)
         {
-            if (_sprites == null)
-            {
-                continue;
-            }
-            _initColor[i] = _sprites[i].color;
-            _sprites[i].color = Color.red;
-        }
-        
-        yield return new WaitForSeconds(0.2f);
-
-        for (int i = 0; i < _sprites.Length; i++)
-        {
-            if (_sprites == null)
+            if (_sprites[i] == null)
             {
                 continue;
             }
 
-            _sprites[i].color = _initColor[i];
+            if (_sprites[i].name == "Shadow")
+            {
+                continue;
+            }
+
+            _sprites[i].GetPropertyBlock(_propertyBlock);
+            _propertyBlock.SetFloat(_triggerId, Time.time);
+            _sprites[i].SetPropertyBlock(_propertyBlock);
         }
-
-
-
-        _hitEffectCoroutine = null;
     }
 }

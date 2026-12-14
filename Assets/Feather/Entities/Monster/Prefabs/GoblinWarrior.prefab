@@ -4908,6 +4908,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _bodyRoot: {fileID: 914878062701491336}
+  _material: {fileID: -876546973899608171, guid: 94fd01b2d2199c84b90a22243020a335, type: 3}
   _sprites: []
 --- !u!135 &-1357878907298009774
 SphereCollider:
