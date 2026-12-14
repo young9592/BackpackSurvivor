@@ -30,6 +30,9 @@ public class CGameFlowManager : MonoBehaviour
     [Header("CMonsterFactory")]
     [SerializeField] private CMonsterFactory _monsterFactory;
 
+    [Header("FieldManager")]
+    [SerializeField] private CFieldTileManager _fieldTileManager;
+
     [Header("Character Data")]
     [SerializeField] private List<CPlayerDataSO> _characters;
     #endregion
@@ -49,6 +52,7 @@ public class CGameFlowManager : MonoBehaviour
             _followCamera == null ||
             _characters == null ||
             _monsterFactory == null ||
+            _fieldTileManager == null ||
             _characters == null ||
             _characters.Count != 3
             )
@@ -86,9 +90,6 @@ public class CGameFlowManager : MonoBehaviour
                 CharacterSelectWaiting();
                 break;
             case EGameState.PlayGame:
-                //TODO: 캐릭터가 죽었는지 체크
-                //TODO: 게임을 클리어하였는지 체크
-                //TODO: 라운드 클리어시 다음 라운드 처리
                 CheckBattleState();
                 break;
             case EGameState.GameClear:
@@ -118,6 +119,11 @@ public class CGameFlowManager : MonoBehaviour
     }
     private void CheckBattleState()
     {
+        //TODO: 캐릭터가 죽었는지 체크
+        //TODO: 게임을 클리어하였는지 체크
+        //TODO: 라운드 클리어시 다음 라운드 처리
+
+
         if (_player.IsDead)
         {
             _gameState = EGameState.GameOver;
@@ -197,12 +203,6 @@ public class CGameFlowManager : MonoBehaviour
         _battleUIManager.CloseCharacterSelectMenu();
 
         //3. 인풋매니저 및 카메라, 배틀 UI 초기화 작업
-        if (prefab == null)
-        {
-            CPrint.NullMessage(this);
-            return;
-        }
-
         _inputManager.Initialize();
         _followCamera.Initialize(Camera.main, prefab);
         _battleUIManager.Initialize(player);
@@ -218,6 +218,7 @@ public class CGameFlowManager : MonoBehaviour
         _playerPrefab = prefab;
         _player = player;
         _player.OnChangedHealth += ChangedPlayerHealth;
+        _fieldTileManager.Initialize(_player.transform);
         _gameState = EGameState.PlayGame;
         NextRound();
         CPrint.Ready("Managers");
