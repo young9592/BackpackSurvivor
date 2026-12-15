@@ -39,8 +39,6 @@ public class CEntityVisual : MonoBehaviour
             CPrint.NotReady(this);
             return;
         }
-
-        CPrint.Ready(this);
     }
 
     private void SetHitEffectMaterials()

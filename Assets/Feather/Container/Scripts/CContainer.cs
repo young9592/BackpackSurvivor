@@ -7,6 +7,7 @@ public class CContainer : MonoBehaviour
     {
         None,
         Backpack,
+        Field,
     }
 
     #region Inspector
@@ -90,6 +91,13 @@ public class CContainer : MonoBehaviour
 
         _containers.Add(_containerId, this);
 
+
+        //TODO: 임시
+        if (_containerId == "Field")
+        {
+            return;
+        }
+
         CItemUI item01 = CItemFactory.Instance.CreateItem(0);
         CItemUI item02 = CItemFactory.Instance.CreateItem(1);
         CItemUI item03 = CItemFactory.Instance.CreateItem(2);
@@ -101,7 +109,9 @@ public class CContainer : MonoBehaviour
     // 아이템 추가 [ 주로 획득 ]
     public bool TryAddItem(CItemUI itemUI, Vector2Int pos)
     {
-        bool canPlaceItem = CanPlaceItem(itemUI, pos);
+        CItemUI swapItem = null;
+
+        bool canPlaceItem = CanPlaceItem(itemUI, pos, out swapItem, false);
 
         if (!canPlaceItem)
         {
@@ -133,9 +143,11 @@ public class CContainer : MonoBehaviour
         return false;
     }
     // 다른 컨테이너로 이동 시 처리
-    public bool TryTransferItem(CItemUI itemUI, Vector2Int pos)
+    public bool TryTransferItem(CItemUI itemUI, Vector2Int pos, out CItemUI swapItem)
     {
-        bool canPlaceItem = CanPlaceItem(itemUI, pos);
+        swapItem = null;
+
+        bool canPlaceItem = CanPlaceItem(itemUI, pos, out swapItem, true);
 
         if (!canPlaceItem)
         {
@@ -143,7 +155,15 @@ public class CContainer : MonoBehaviour
         }
 
         string prevContainerId = itemUI.Item.ContainerId;
+
+        if (swapItem != null)
+        {
+            ClearItem(swapItem, true);
+        }
+
         _containers[prevContainerId].ClearItem(itemUI);
+
+
         SetItem(itemUI, pos);
         itemUI.SetDrawContainer(this);
         return true;
@@ -151,24 +171,38 @@ public class CContainer : MonoBehaviour
     }
 
     // 아이템 이동 [ 컨테이너 내부 ]
-    public bool TryMoveItem(CItemUI itemUI, Vector2Int pos)
+    public bool TryMoveItem(CItemUI itemUI, Vector2Int pos, out CItemUI swapItem)
     {
-        bool canPlaceItem = CanPlaceItem(itemUI, pos, true);
+        swapItem = null;
+
+        bool canPlaceItem = CanPlaceItem(itemUI, pos, out swapItem, true);
 
         if (!canPlaceItem)
         {
             return false;
         }
 
+        if (swapItem != null)
+        {
+            ClearItem(swapItem, true);
+        }
+
         ClearItem(itemUI);
+
         SetItem(itemUI, pos);
 
         return true;
     }
     // 기존 위치 지우기
-    private void ClearItem(CItemUI itemUI)
+    private void ClearItem(CItemUI itemUI, bool isSwap = false)
     {
         Vector2Int pos = itemUI.ItemPos;
+
+        // 스왑된 상태일땐 현재 -1, -1 상태
+        if (pos == new Vector2Int(-1, -1))
+        {
+            return;
+        }
 
         for (int y = pos.y; y < pos.y + itemUI.ItemGridSize.y; y++)
         {
@@ -184,7 +218,12 @@ public class CContainer : MonoBehaviour
         }
 
         itemUI.Item.ClearPos();
-        itemUI.Item.ClearContainerId();
+
+        if (!isSwap)
+        {
+            itemUI.Item.ClearContainerId();
+        }
+
         CPrint.OutputItem($"{itemUI.ItemId}");
     }
 
@@ -199,15 +238,16 @@ public class CContainer : MonoBehaviour
             }
         }
 
-        CPrint.Log("place: "+ pos.ToString());
         itemUI.Item.SetItemPos(pos);
         itemUI.Item.SetContainerId(_containerId);
         CPrint.InputItem($"{itemUI.ItemId}");
     }
 
     // 해당 위치에 놓을수 있는가?
-    private bool CanPlaceItem(CItemUI itemUI, Vector2Int pos, bool isMove = false)
+    private bool CanPlaceItem(CItemUI itemUI, Vector2Int pos, out CItemUI swapItem, bool doSwap = false)
     {
+        swapItem = null;
+
         if (pos.x + itemUI.ItemGridSize.x > _containerSize.x || pos.x < 0 || pos.y + itemUI.ItemGridSize.y > _containerSize.y || pos.y < 0)
         {
             CPrint.Warn("Item index range out.");
@@ -218,16 +258,33 @@ public class CContainer : MonoBehaviour
         {
             for (int x = pos.x; x < pos.x + itemUI.ItemGridSize.x; x++)
             {
-                // 같은 인벤토리 이동일 때
-                if (isMove && itemUI == _containItems[GetIndex(x, y)])
+                // 동일 아이템 자리 변경일때
+                if (itemUI == _containItems[GetIndex(x, y)])
                 {
                     continue;
                 }
 
+
                 if (_containItems[GetIndex(x, y)] != null)
                 {
-                    CPrint.Warn($"[{x}, {y}] already contain.");
-                    return false;
+                    if (!doSwap)
+                    {
+                        return false;
+                    }
+
+                    // 스왑 시도
+                    if (swapItem == null)
+                    {
+                        swapItem = _containItems[GetIndex(x, y)];
+                        continue;
+                    }
+
+                    // 스왑 시도 아이템이 2종류로 겹칠경우 
+                    if (swapItem != _containItems[GetIndex(x, y)])
+                    {
+                        swapItem = null;
+                        return false;
+                    }
                 }
             }
         }
@@ -248,11 +305,13 @@ public class CContainer : MonoBehaviour
 
         return new Vector2(x, -y);
     }
-    public Vector2Int GetItemPosInt(Vector2 pos)
+    public Vector2Int GetItemPosInt(Vector2 pos, Vector2Int itemSize)
     {
-        int x = ((int)(pos.x / (_onebyOneSize.x + _spaceSize.x)));
-        int y = ((int)(pos.y / (_onebyOneSize.y + _spaceSize.y)));
+        Vector2 oneSize = _onebyOneSize + _spaceSize;
+        Vector2Int maxPos = _containerSize - itemSize;
 
-        return new Vector2Int(x, -y);
+        int x = Mathf.Clamp(Mathf.RoundToInt(pos.x / oneSize.x), 0, maxPos.x);
+        int y = Mathf.Clamp(Mathf.RoundToInt(-pos.y / oneSize.y), 0, maxPos.y);
+        return new Vector2Int(x, y);
     }
 }

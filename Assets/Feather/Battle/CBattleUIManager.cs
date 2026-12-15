@@ -4,7 +4,6 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class CBattleUIManager : MonoBehaviour
@@ -41,6 +40,11 @@ public class CBattleUIManager : MonoBehaviour
     [SerializeField] private GameObject _gameoverPanel;
     [SerializeField] private Button _gotoMainMenuButton;
 
+    [Header("Item Destroy Popup")]
+    [SerializeField] private GameObject _itemDestroyPanel;
+    [SerializeField] private Button _destroyYesButton;
+    [SerializeField] private Button _destroyNoButton;
+
     [Header("MainBackpack")]
     [SerializeField] private GameObject _mainBackpack;
     [SerializeField] private float _desireInX = 415f;
@@ -75,11 +79,14 @@ public class CBattleUIManager : MonoBehaviour
     private CancellationTokenSource _mainCts;
     private CancellationTokenSource _subCts;
 
+    private CItemUI _targetDestroyItem = null;
+
     private bool _isReady = false;
     #endregion
 
     #region Property
     public bool IsReady => _isReady;
+    public bool GetDestroyPopupState => _itemDestroyPanel.activeSelf;
     #endregion
 
     #region Event
@@ -105,6 +112,9 @@ public class CBattleUIManager : MonoBehaviour
             _charTooltipPanel == null ||
             _charTooltipText == null ||
             _gameoverPanel == null ||
+            _itemDestroyPanel == null ||
+            _destroyYesButton == null ||
+            _destroyNoButton == null ||
             _gotoMainMenuButton == null ||
             _mainBackpack == null ||
             _subBackpack == null ||
@@ -138,6 +148,10 @@ public class CBattleUIManager : MonoBehaviour
         _exitYesButton.onClick.AddListener(OnGameExitYesButton);
         _exitNoButton.onClick.AddListener(OnGameExitNoButton);
 
+        _destroyYesButton.onClick.AddListener(OnItemDestroy);
+        _destroyNoButton.onClick.AddListener(() => ToggleItemDestroyPanel(false));
+
+
         _toolTipRectTr = _charTooltipPanel.GetComponent<RectTransform>();
 
         _gotoMainMenuButton.onClick.AddListener(OnGameExitYesButton);
@@ -148,6 +162,8 @@ public class CBattleUIManager : MonoBehaviour
         _playerHealthPanel.SetActive(false);
         _mainBackpack.SetActive(false);
         _subBackpack.SetActive(false);
+        _gameoverPanel.SetActive(false);
+        _itemDestroyPanel.SetActive(false);
     }
 
     private void OnDestroy()
@@ -162,6 +178,9 @@ public class CBattleUIManager : MonoBehaviour
 
         _exitYesButton.onClick.RemoveAllListeners();
         _exitNoButton.onClick.RemoveAllListeners();
+
+        _destroyYesButton.onClick.RemoveAllListeners();
+        _destroyNoButton.onClick.RemoveAllListeners();
 
         _charSlot01.OnCharacterSelect -= OnSelectedCharacterData;
         _charSlot02.OnCharacterSelect -= OnSelectedCharacterData;
@@ -202,10 +221,43 @@ public class CBattleUIManager : MonoBehaviour
 
     }
 
+    #region Item Destroy
+    public void SetDestroyItem(CItemUI target)
+    {
+        _targetDestroyItem = target;
+    }
+
+    public void ToggleItemDestroyPanel(bool toggle)
+    {
+        _itemDestroyPanel.SetActive(toggle);
+        
+        if (_targetDestroyItem != null)
+        {
+            if (toggle)
+            {
+                _targetDestroyItem.HideImage();
+            }
+            else
+            {
+                _targetDestroyItem.ViewImage();
+            }
+        }
+    }
+
+    public void OnItemDestroy()
+    {
+        _targetDestroyItem.DestroyItem();
+    }
+    #endregion
+
+
+    #region GameOver
     public void ToggleGameOverPanel(bool toggle)
     {
         _gameoverPanel.SetActive(toggle);
     }
+
+    #endregion
 
     #region Choose Character Menu
 
