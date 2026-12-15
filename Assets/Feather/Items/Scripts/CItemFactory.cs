@@ -13,6 +13,9 @@ public class CItemFactory : MonoBehaviour
 
 	[Header("Draw Cam")]
 	[SerializeField] private Camera _drawCam;
+
+	[Header("Battle UI Manager")]
+	[SerializeField] private CBattleUIManager _battleUIManager;
 	#endregion
 
 	#region Field
@@ -42,7 +45,7 @@ public class CItemFactory : MonoBehaviour
 	private CItemUI CreateItemBase(CItem item)
 	{
 		CItemUI itemUI = Instantiate(_prefabs);
-		itemUI.Initialize(_drawCam);
+		itemUI.Initialize(_drawCam, _battleUIManager);
 		itemUI.BindItem(item);
 
 		return itemUI;
