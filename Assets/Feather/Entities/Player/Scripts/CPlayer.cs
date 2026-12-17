@@ -3,10 +3,6 @@ using UnityEngine;
 
 public class CPlayer : CEntity
 {
-    #region Inspector
-
-    #endregion
-
     #region Field
     private Transform _tr;
     private PlayerState _currentState = PlayerState.IDLE;
@@ -47,6 +43,9 @@ public class CPlayer : CEntity
         _entityDataSO = dataSO;
 
         _currentHealth = MaxHealth;
+        _currentDamage = BaseDamage;
+        _currentDefense = BaseDefense;
+        _currentMoveSpeed = BaseMoveSpeed;
         _isDead = false;
 
         _isReady = true;
@@ -70,14 +69,14 @@ public class CPlayer : CEntity
         float moveX = CInputManager.Instance.MoveX;
         float moveY = CInputManager.Instance.MoveY;
 
-        Vector3 moveVec = new Vector3(moveX, 0, moveY);
+        Vector3 moveVec = new(moveX, 0, moveY);
 
         bool isMoving = moveVec.sqrMagnitude > 0.0001f;
 
         if (isMoving)
         {
             //TODO: 추후에 상황에 따라 이속 변경 필요?
-            _tr.position += moveVec.normalized * _entityDataSO.BaseMoveSpeed * Time.deltaTime;
+            _tr.position += moveVec.normalized * _currentMoveSpeed * Time.deltaTime;
 
             //2. 방향에 맞춰 이미지 조정
             if (moveX > 0f)
@@ -102,7 +101,7 @@ public class CPlayer : CEntity
 
     private void TakeDamage(int damage)
     {
-        _currentHealth -= damage;
+        _currentHealth -= Mathf.Max(1, damage - _currentDefense);
         _currentHealth = Mathf.Max(0, _currentHealth);
 
         _entityVisual.HitEffect();
@@ -138,7 +137,7 @@ public class CPlayer : CEntity
         {
 
             CMonster monster = other.gameObject.GetComponent<CMonster>();
-            int damage = monster.Damage;
+            int damage = monster.CurrentDamage;
 
             _isInvincibility = true;
             _nextInvincibleTime = Time.time + ((CPlayerDataSO)_entityDataSO).BaseInvincibilityDuration;

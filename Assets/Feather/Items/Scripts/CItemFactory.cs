@@ -1,13 +1,9 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class CItemFactory : MonoBehaviour
 {
 	#region Inspector
-	[Header("ItemDataSO List")]
-	[SerializeField] private List<CItemDataSO> _datas;
-
 	[Header("Base Prefab")]
 	[SerializeField] private CItemUI _prefabs;
 
@@ -16,29 +12,37 @@ public class CItemFactory : MonoBehaviour
 
 	[Header("Battle UI Manager")]
 	[SerializeField] private CBattleUIManager _battleUIManager;
-	#endregion
+    #endregion
 
-	#region Field
+    #region Field
 	private static CItemFactory _instance;
 	#endregion
 
 	#region Property
 	public static CItemFactory Instance => _instance;
-	#endregion
+    #endregion
 
-	private void Awake()
+    private void Awake()
     {
-		if (_instance != null && _instance != this)
-		{
-			Destroy(gameObject);
-		}
+        if (_instance != null && _instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
 
-		_instance = this;
+        _instance = this;
+    }
+    private void OnDestroy()
+    {
+        if (_instance == this)
+        {
+            _instance = null;
+        }
     }
 
-    public CItemUI CreateItem(int index)
+    public CItemUI CreateItem(CItemDataSO itemDataSO)
 	{
-		CItem item = new CItem(_datas[index]);
+		CItem item = new(itemDataSO);
 		return CreateItemBase(item);
 	}
 

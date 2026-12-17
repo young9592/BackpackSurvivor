@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditorInternal.Profiling.Memory.Experimental;
 using UnityEngine;
 
 public class CContainer : MonoBehaviour
@@ -22,7 +23,7 @@ public class CContainer : MonoBehaviour
     [SerializeField] private CItemUI[] _containItems;
 
     [Header("Option")]
-    [SerializeField] private Vector2 _cellShrinkRatio = new Vector2(0.047f, 0.025f);
+    [SerializeField] private Vector2 _cellShrinkRatio = new(0.047f, 0.025f);
     #endregion
 
     #region Field
@@ -33,7 +34,7 @@ public class CContainer : MonoBehaviour
     private Vector2 _onebyOneSize;
     // 여백 크기
     private Vector2 _spaceSize;
-    private static Dictionary<string, CContainer> _containers = new Dictionary<string, CContainer>();
+    private static Dictionary<string, CContainer> _containers = new();
     #endregion
 
     #region Property
@@ -90,28 +91,11 @@ public class CContainer : MonoBehaviour
         CPrint.Log(_spaceSize.ToString());
 
         _containers.Add(_containerId, this);
-
-
-        //TODO: 임시
-        if (_containerId == "Field")
-        {
-            return;
-        }
-
-        CItemUI item01 = CItemFactory.Instance.CreateItem(0);
-        CItemUI item02 = CItemFactory.Instance.CreateItem(1);
-        CItemUI item03 = CItemFactory.Instance.CreateItem(2);
-
-        TryAddItem(item01);
-        TryAddItem(item02);
-        TryAddItem(item03);
     }
     // 아이템 추가 [ 주로 획득 ]
     public bool TryAddItem(CItemUI itemUI, Vector2Int pos)
     {
-        CItemUI swapItem = null;
-
-        bool canPlaceItem = CanPlaceItem(itemUI, pos, out swapItem, false);
+        bool canPlaceItem = CanPlaceItem(itemUI, pos, out _, false);
 
         if (!canPlaceItem)
         {
@@ -119,6 +103,7 @@ public class CContainer : MonoBehaviour
         }
 
         SetItem(itemUI, pos);
+
         return true;
     }
     // 아이템 추가 [ 자동 탐색 ]
@@ -130,7 +115,7 @@ public class CContainer : MonoBehaviour
         {
             for (int x = 0; x <= _containerSize.x - size.x; x++)
             {
-                Vector2Int pos = new Vector2Int(x, y);
+                Vector2Int pos = new(x, y);
 
                 if (TryAddItem(itemUI, pos))
                 {
@@ -139,14 +124,34 @@ public class CContainer : MonoBehaviour
                 }
             }
         }
-
         return false;
     }
+
+    public static void LootingItem(CItemUI itemUI, GameObject fieldBox = null)
+    {
+        CContainer main = _containers["container_main"];
+
+        if (!main.TryAddItem(itemUI))
+        {
+            CContainer sub = _containers["container_sub"];
+
+            if (!sub.TryAddItem(itemUI))
+            {
+                CPrint.Warn("No item slot available");
+                itemUI.DestroyItem();
+                return;
+            }
+        }
+
+        if (fieldBox != null)
+        {
+            Destroy(fieldBox);
+        }
+    }
+
     // 다른 컨테이너로 이동 시 처리
     public bool TryTransferItem(CItemUI itemUI, Vector2Int pos, out CItemUI swapItem)
     {
-        swapItem = null;
-
         bool canPlaceItem = CanPlaceItem(itemUI, pos, out swapItem, true);
 
         if (!canPlaceItem)
@@ -173,8 +178,6 @@ public class CContainer : MonoBehaviour
     // 아이템 이동 [ 컨테이너 내부 ]
     public bool TryMoveItem(CItemUI itemUI, Vector2Int pos, out CItemUI swapItem)
     {
-        swapItem = null;
-
         bool canPlaceItem = CanPlaceItem(itemUI, pos, out swapItem, true);
 
         if (!canPlaceItem)
@@ -219,6 +222,11 @@ public class CContainer : MonoBehaviour
 
         itemUI.Item.ClearPos();
 
+        if (itemUI.Item.ContainerId == "container_main")
+        {
+            CItemFireController.Instance.UnRegister(itemUI.Item);
+        }
+
         if (!isSwap)
         {
             itemUI.Item.ClearContainerId();
@@ -240,6 +248,12 @@ public class CContainer : MonoBehaviour
 
         itemUI.Item.SetItemPos(pos);
         itemUI.Item.SetContainerId(_containerId);
+
+        if (itemUI.Item.ContainerId == "container_main")
+        {
+            CItemFireController.Instance.Register(itemUI.Item);
+        }
+
         CPrint.InputItem($"{itemUI.ItemId}");
     }
 

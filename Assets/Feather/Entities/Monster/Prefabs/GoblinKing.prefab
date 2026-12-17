@@ -3411,6 +3411,7 @@ GameObject:
   - component: {fileID: 6701061732866696996}
   - component: {fileID: 9103719992498753468}
   - component: {fileID: -8330736294979899873}
+  - component: {fileID: 1340516199887877823}
   - component: {fileID: -776141245551461302}
   m_Layer: 6
   m_Name: GoblinKing
@@ -6428,6 +6429,18 @@ MonoBehaviour:
   - {fileID: 1955166060145782966}
   - {fileID: 144969812836304008}
   - {fileID: 8961216932367200366}
+--- !u!114 &1340516199887877823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6610449062935356643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 988ef31c4408df245aab039f48e1a5ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!135 &-776141245551461302
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -6443,7 +6456,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3

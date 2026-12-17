@@ -237,8 +237,6 @@ public class CObjectPool : MonoBehaviour
         {
             _lifeMap[spawnObject] = lifeTime <= 0f ? _lifeTime : lifeTime;
         }
-
-        CPrint.Ready(spawnObject);
         return spawnObject;
     }
 }

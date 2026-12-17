@@ -1,0 +1,92 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public enum EEffectId
+{
+    None,
+    Projectile_Magic,
+    PRojectile_Fire,
+    Projectile_Ice,
+}
+
+[System.Serializable]
+public class EffectPoolEntry
+{
+    [SerializeField] private EEffectId id;
+    [SerializeField] private CObjectPool pool;
+
+    public EEffectId Id => id;
+    public CObjectPool Pool => pool;
+}
+
+public class CEffectFactory : MonoBehaviour
+{
+    #region Inspector
+    [Header("Effect Object Pool List")]
+    [SerializeField] private List<EffectPoolEntry> _entries;
+    #endregion
+
+    #region Field
+    private Dictionary<EEffectId, CObjectPool> _objectPools = new();
+    private static CEffectFactory _instance;
+    #endregion
+
+    #region Property
+    public static CEffectFactory Instance => _instance;
+    #endregion
+
+    private void Awake()
+    {
+        if (_instance != null && _instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        _instance = this;
+
+        for (int i = 0; i < _entries.Count;i++)
+        {
+            if (_entries[i] == null || _entries[i].Pool == null)
+            {
+                CPrint.NullMessage(this);
+                enabled = false;
+                return;
+            }
+
+            if (!_objectPools.TryAdd(_entries[i].Id, _entries[i].Pool))
+            {
+                CPrint.Error($"[{_entries[i].Id}] 중복 등록 시도. 확인 요망");
+                enabled = false;
+                return;
+            }
+        }
+
+    }
+    private void OnDestroy()
+    {
+        if (_instance == this)
+        {
+            _instance = null;
+        }
+    }
+
+    public void CreateEffect(EEffectId id, Vector3 pos, Vector3 rot = default, float lifeTime = 0f)
+    {
+        if (!_objectPools.TryGetValue(id, out CObjectPool pool))
+        {
+            CPrint.NotFind($"{id}");
+            return;
+        }
+
+        GameObject spawnEffect = pool.SpawnObject(pos, rot, lifeTime);
+
+        if (spawnEffect == null)
+        {
+            return;
+        }
+
+        spawnEffect.SetActive(true);
+    }
+
+}
