@@ -17,9 +17,21 @@ public abstract class CEntity : MonoBehaviour
     [SerializeField] protected bool _isDead = false;
     #endregion
 
+    #region Field
+    protected int _currentDamage;
+    protected int _currentDefense;
+    protected int _currentMoveSpeed;
+    #endregion
+
     #region Property
     public int CurrentHealth => _currentHealth;
     public int MaxHealth => _entityDataSO.MaxHealth;
+    public int BaseDamage => _entityDataSO.BaseDamage;
+    public int BaseDefense => _entityDataSO.BaseDefense;
+    public int BaseMoveSpeed  => _entityDataSO.BaseMoveSpeed;
+    public int CurrentDamage => _currentDamage;
+    public int CurrentDefense => _currentDefense;
+    public int CurrentMoveSpeed => _currentMoveSpeed;
     public bool IsDead => _isDead;
     #endregion
 

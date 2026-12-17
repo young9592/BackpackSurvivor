@@ -14,55 +14,58 @@ public enum EEntityId
 [System.Serializable]
 public class MonsterPoolEntry
 {
-    public EEntityId id;
-    public CObjectPool pool;
+    [SerializeField] private EEntityId id;
+    [SerializeField] private CObjectPool pool;
+
+    public EEntityId Id => id;
+    public CObjectPool Pool => pool;
 }
 
 public class CMonsterFactory : MonoBehaviour
 {
     #region Inspector
     [Header("Spawn Object Pool List")]
-    [SerializeField] private List<MonsterPoolEntry> _linkedObjectPool;
+    [SerializeField] private List<MonsterPoolEntry> _entries;
     #endregion
 
     #region Field
-    private Dictionary<EEntityId, CObjectPool> _objectPools = new Dictionary<EEntityId, CObjectPool>();
+    private Dictionary<EEntityId, CObjectPool> _objectPools = new();
     private int _currentRound = 1;
     #endregion
 
     private void Awake()
     {
-        if (_linkedObjectPool == null || _linkedObjectPool.Count == 0)
+        if (_entries == null || _entries.Count == 0)
         {
             CPrint.NullMessage(this);
             enabled = false;
             return;
         }
 
-        for (int i = 0; i < _linkedObjectPool.Count; i++)
+        for (int i = 0; i < _entries.Count; i++)
         {
-            if (_linkedObjectPool[i] == null || _linkedObjectPool[i].pool == null)
+            if (_entries[i] == null || _entries[i].Pool == null)
             {
                 CPrint.NullMessage(this);
                 enabled = false;
                 return;
             }
 
-            if (!_objectPools.TryAdd(_linkedObjectPool[i].id, _linkedObjectPool[i].pool))
+            if (!_objectPools.TryAdd(_entries[i].Id, _entries[i].Pool))
             {
-                CPrint.Error($"[{_linkedObjectPool[i].id}] 중복 등록 시도. 확인 요망");
+                CPrint.Error($"[{_entries[i].Id}] 중복 등록 시도. 확인 요망");
                 enabled = false;
                 return;
             }
         }
     }
 
-    public void SpawnMonster(EEntityId id, Vector3 spawnPos, Vector3 rot = default, float lifeTime = 0f)
+    public bool SpawnMonster(EEntityId id, Vector3 spawnPos, Vector3 rot = default, float lifeTime = 0f)
     {
         if (!_objectPools.TryGetValue(id, out CObjectPool pool))
         {
             CPrint.NotFind($"{id}");
-            return;
+            return false; 
         }
 
         if (rot == default)
@@ -74,13 +77,21 @@ public class CMonsterFactory : MonoBehaviour
 
         if (spawnMonster == null)
         {
-            return;
+            return false;
+        }
+
+        if (!CMonsterManager.Instance.Register(spawnMonster))
+        {
+            spawnMonster.SetActive(false);
+            return false;
         }
 
         CMonster monster = spawnMonster.GetComponent<CMonster>();
-        //TODO: 라운드별 데이터 전달
+        //TODO: 라운드별 데이터 전달 필요
         monster.Initialize(_currentRound);
         spawnMonster.SetActive(true);
+
+        return true;
     }
 
     public void SetRound(int currentRound)

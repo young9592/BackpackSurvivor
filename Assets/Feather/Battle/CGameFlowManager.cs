@@ -143,7 +143,13 @@ public class CGameFlowManager : MonoBehaviour
         for (int i = 0; i < 30; i++)
         {
             Vector3 spawnPos = _player.transform.position + new Vector3(Random.Range(-20f, 20f), 0, Random.Range(-20f, 20f));
-            _monsterFactory.SpawnMonster(EEntityId.Goblin, spawnPos);
+            bool spawnComplited = _monsterFactory.SpawnMonster(EEntityId.Goblin, spawnPos);
+            
+            // 재소환 시도
+            if (!spawnComplited)
+            {
+                i = i - 1;
+            }
         }
     }
 
@@ -194,6 +200,14 @@ public class CGameFlowManager : MonoBehaviour
                 player.Initialize(_characters[i]);
                 prefab.transform.position = new Vector3(0, 0.1f, 0);
                 prefab.transform.rotation *= Quaternion.Euler(90f, 0, 0);
+                prefab.AddComponent<CItemFireController>();
+
+                // 1-2. 캐릭터 기본 아이템 지급
+                for (int j = 0; j < _characters[i].InitItem.Count; j++)
+                {
+                    CItemUI itemUI = CItemFactory.Instance.CreateItem(_characters[i].InitItem[j]);
+                    CContainer.LootingItem(itemUI);
+                }
                 break;
             }
         }
@@ -206,9 +220,10 @@ public class CGameFlowManager : MonoBehaviour
         _inputManager.Initialize();
         _followCamera.Initialize(Camera.main, prefab);
         _battleUIManager.Initialize(player);
+        CMonsterManager.Instance.Initialize(prefab.transform);
 
         //4. 준비되었는지 검사
-        if (!player.IsReady || !_inputManager.IsReady || !_followCamera.IsReady || !_battleUIManager.IsReady)
+        if (!player.IsReady || !_inputManager.IsReady || !_followCamera.IsReady || !_battleUIManager.IsReady || !CMonsterManager.Instance.IsReady)
         {
             CPrint.NotReady("Managers");
             return;

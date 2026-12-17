@@ -21,5 +21,8 @@ MonoBehaviour:
   _prefab: {fileID: 3565675313310717495, guid: e5275648c63070f4d9fc3bcf129720ef, type: 3}
   _baseMagnetRange: 5
   _baseInvincibilityDuration: 1
+  _initItem:
+  - {fileID: 11400000, guid: 818c80de3815d1d49a76e8cc5fa5cfdb, type: 2}
+  - {fileID: 11400000, guid: a56e6649b0a4e2b44a4735baf8e1c086, type: 2}
   _description: "\uCCB4\uB825\uC774 \uBB34\uB09C\uD558\uACE0 \uC774\uB3D9\uC18D\uB3C4\uAC00
     \uBE60\uB985\uB2C8\uB2E4."

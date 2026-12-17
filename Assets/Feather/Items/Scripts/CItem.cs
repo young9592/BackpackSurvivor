@@ -1,3 +1,4 @@
+using System.Threading;
 using UnityEngine;
 
 public class CItem
@@ -15,6 +16,8 @@ public class CItem
     #region Field
     private int _currentDamage = 0;
     private float _currentDelay = 0f;
+    private int _currentProjectileCount = 0;
+    private float _currentProjectileSpeed = 0f;
     private int _nextTime = 0;
     #endregion
 
@@ -23,6 +26,8 @@ public class CItem
     public int MergeLevel => _mergeLevel;
     public int CurrentDamage => _currentDamage;
     public float CurrentDelay => _currentDelay;
+    public int CurrentProjectileCount => _currentProjectileCount;
+    public float CurrentProjectileSpeed => _currentProjectileSpeed;
     public Vector2Int ItemPos => _itemPos;
     public string ContainerId => _containerId;
     #endregion
@@ -34,8 +39,10 @@ public class CItem
     }
     public void SetCurrentState()
     {
-        _currentDamage = Mathf.CeilToInt(_itemDataSO.BaseDamage * Mathf.Pow(1.8f, _mergeLevel - 1));
-        _currentDelay = Mathf.CeilToInt(_itemDataSO.BaseDelay * Mathf.Pow(0.8f, _mergeLevel - 1));
+        _currentDamage = Mathf.CeilToInt(_itemDataSO.BaseDamage * Mathf.Pow(_itemDataSO.DamageMultiplier, _mergeLevel - 1));
+        _currentDelay = Mathf.CeilToInt(_itemDataSO.BaseDelay * Mathf.Pow(_itemDataSO.DelayMultiplier, _mergeLevel - 1));
+        _currentProjectileCount = Mathf.CeilToInt(_itemDataSO.BaseProjectileCount * Mathf.Pow(_itemDataSO.BaseProjectileCount, _mergeLevel - 1));
+        _currentProjectileSpeed = Mathf.CeilToInt(_itemDataSO.BaseProjectileSpeed * Mathf.Pow(_itemDataSO.BaseProjectileSpeed, _mergeLevel - 1));
     }
     // 1~3성 아이템
     public void LevelUp()
@@ -65,13 +72,25 @@ public class CItem
         _containerId = "None";
     }
     // 쿨타임이 돌았을 때 아이템 사용하기
-    public bool TryUseItem()
+    public void TryUseItem(Transform ownerTr)
     {
-        if (_nextTime < Time.time)
+        if (_containerId != "container_main")
         {
-            return false;
+            return;
         }
 
-        return false;
+        if (_nextTime > Time.time)
+        {
+            return;
+        }
+
+        if (_itemDataSO.FireStrategy == null)
+        {
+            return;
+        }
+
+        FireContext fireContext = new(ownerTr, _currentDamage,_currentProjectileCount,_currentProjectileSpeed);
+        
+        _itemDataSO.FireStrategy.Fire(fireContext);
     }
 }
