@@ -2,22 +2,38 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//TODO: ECS작성시 고려
+
+public class MonsterEntry
+{
+    public Transform monsterTr;
+    public CMonster monster;
+    public CMonsterAI monsterAI;
+
+    public MonsterEntry(Transform monsterTr, CMonster monster, CMonsterAI monsterAI)
+    {
+        this.monsterTr = monsterTr;
+        this.monster = monster;
+        this.monsterAI = monsterAI;
+    }
+}
+
 public class CMonsterManager : MonoBehaviour
 {
     #region Field
-    private Transform _target;
-    private List<CMonster> _monsters = new();
-    private List<Transform> _monstersTr = new();
-    private List<CMonsterAI> _monstersAI = new();
+    private float _nextTime = 0f;
+    private float _delay = 0.2f;
+    private CPlayer _player;
+    private Transform _playerTr;
+    private List<MonsterEntry> _monsters = new();
+    private HashSet<Transform> _monstersLookup = new();
     private bool _isReady = false;
     private static CMonsterManager _instance;
     #endregion
 
     #region Property
-    public IReadOnlyList<CMonster> Monsters => _monsters;
-    public IReadOnlyList<Transform> MonstersTr => _monstersTr;
-    public IReadOnlyList<CMonsterAI> MonstersAI => _monstersAI;
+    public CPlayer Player => _player;
+    public Transform PlayerTr => _playerTr;
+    public IReadOnlyList<MonsterEntry> Monsters => _monsters;
     public bool IsReady => _isReady;
     public static CMonsterManager Instance => _instance;
     #endregion
@@ -43,7 +59,9 @@ public class CMonsterManager : MonoBehaviour
 
     public void Initialize(Transform target)
     {
-        _target = target;
+        _playerTr = target;
+        _player = target.GetComponent<CPlayer>();
+
         _isReady = true;
         CPrint.Ready(this);
     }
@@ -55,40 +73,71 @@ public class CMonsterManager : MonoBehaviour
             return;
         }
 
+        bool updateAI = Time.time >= _nextTime;
+
+        if (updateAI)
+        {
+            _nextTime = Time.time + _delay;
+        }
+
         for (int i = _monsters.Count - 1; i >= 0; i--)
         {
-            if (_monsters[i].IsDead)
             {
-                UnRegister(i);
-                continue;
-            }
+                if (_monsters[i].monster.IsDead)
+                {
+                    UnRegister(i);
+                    continue;
+                }
 
-            _monstersAI[i].ChangeState();
-            _monstersAI[i].ActiveState(_target);
+                if (updateAI)
+                {
+                    _monsters[i].monsterAI.ChangeState();
+                }
+
+                _monsters[i].monsterAI.ActiveState();
+            }
         }
     }
 
-
-    public bool Register(GameObject monster)
+    public bool Register(GameObject obj)
     {
-        // 중복 방지 및 반환처리 안된 개체 체크
-        if (_monstersTr.Contains(monster.transform))
+        if (obj == null)
         {
             return false;
         }
 
-        _monstersTr.Add(monster.transform);
-        _monsters.Add(monster.GetComponent<CMonster>());
-        _monstersAI.Add(monster.GetComponent<CMonsterAI>());
+        Transform tr = obj.transform;
+
+        // 중복 등록 방지
+        if (!_monstersLookup.Add(tr))
+        {
+            return false;
+        }
+
+        CMonster monster = obj.GetComponent<CMonster>();
+        CMonsterAI ai = obj.GetComponent<CMonsterAI>();
+
+        if (monster == null || ai == null)
+        {
+            _monstersLookup.Remove(tr);
+            return false;
+        }
+
+        MonsterEntry entry = new MonsterEntry(tr, monster, ai);
+        
+        _monsters.Add(entry);
+
+        ai.ReadyAI();
 
         return true;
     }
 
     public void UnRegister(int index)
     {
+        MonsterEntry entry = _monsters[index];
+
+        _monstersLookup.Remove(entry.monsterTr);
         _monsters.RemoveAt(index);
-        _monstersTr.RemoveAt(index);
-        _monstersAI.RemoveAt(index);
     }
 
 

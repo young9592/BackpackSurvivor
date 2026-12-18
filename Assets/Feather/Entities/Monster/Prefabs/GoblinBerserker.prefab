@@ -526,7 +526,6 @@ GameObject:
   - component: {fileID: 4670432716655960743}
   - component: {fileID: 440551447604308785}
   - component: {fileID: -4089090266388362102}
-  - component: {fileID: -2284431175802126243}
   - component: {fileID: 1364776329923429288}
   m_Layer: 6
   m_Name: GoblinBerserker
@@ -3652,18 +3651,6 @@ MonoBehaviour:
   - {fileID: 9051034563477976966}
   - {fileID: 1563814109106673165}
   - {fileID: 5497411962825378073}
---- !u!114 &-2284431175802126243
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 925178572960531654}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 988ef31c4408df245aab039f48e1a5ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!135 &1364776329923429288
 SphereCollider:
   m_ObjectHideFlags: 0

@@ -30,7 +30,7 @@ public class CTargetFinder : MonoBehaviour
     }
     private static Transform FindRandom()
     {
-        var monsters = MonsterManager.MonstersTr;
+        var monsters = MonsterManager.Monsters;
 
         if (monsters.Count == 0)
         {
@@ -39,21 +39,21 @@ public class CTargetFinder : MonoBehaviour
 
         int rand = Random.Range(0, monsters.Count);
 
-        return monsters[rand];
+        return monsters[rand].monsterTr;
     }
     private static Transform Farthest(Vector3 position)
     {
-        var monsters = MonsterManager.MonstersTr;
+        var monsters = MonsterManager.Monsters;
         Transform target = null;
         float farDist = float.MinValue;
 
         for (int i = 0; i < monsters.Count; i++)
         {
-            float dist = Vector3.SqrMagnitude(position - monsters[i].position);
+            float dist = Vector3.SqrMagnitude(position - monsters[i].monsterTr.position);
 
             if (dist > farDist)
             {
-                target = monsters[i];
+                target = monsters[i].monsterTr;
                 farDist = dist;
             }
         }
@@ -62,17 +62,17 @@ public class CTargetFinder : MonoBehaviour
     }
     private static Transform Nearest(Vector3 position)
     {
-        var monsters = MonsterManager.MonstersTr;
+        var monsters = MonsterManager.Monsters;
         Transform target = null;
         float nearDist = float.MaxValue;
 
         for (int i = 0; i < monsters.Count;i++)
         {
-            float dist = Vector3.SqrMagnitude(position - monsters[i].position);
+            float dist = Vector3.SqrMagnitude(position - monsters[i].monsterTr.position);
 
             if (dist < nearDist)
             {
-                target = monsters[i];
+                target = monsters[i].monsterTr;
                 nearDist = dist;
             }
         }

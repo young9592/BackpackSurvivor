@@ -1,60 +1,44 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 
 
-public class CMonsterAI : MonoBehaviour
+public abstract class CMonsterAI : MonoBehaviour
 {
     public enum EMonsterState
     {
         Idle,
         Move,
-        Move_Target,
+        Chase,
         Attack,
     }
 
     #region Field
-    private CMonster _monster;
-    private EMonsterAI _monsterAI;
-    private EMonsterState _monsterState = EMonsterState.Idle;
+    protected CPlayer _player;
+    protected Transform _playerTr;
+
+    protected CMonster _monster;
+    protected EMonsterState _monsterState = EMonsterState.Idle;
     #endregion
 
-    private void Awake()
+    protected virtual void Awake()
     {
         _monster = GetComponent<CMonster>();
-        _monsterAI = _monster.MonsterAI;
     }
-    public void ChangeState()
+
+    public void ReadyAI()
     {
-        switch (_monsterAI)
+        _player = CMonsterManager.Instance.Player;
+        _playerTr = CMonsterManager.Instance.PlayerTr;
+
+        if (_player == null || _playerTr == null)
         {
-            case EMonsterAI.Chaser:
-                _monsterState = EMonsterState.Move_Target;
-                break;
-            case EMonsterAI.Ranger:
-                break;
-            default:
-                break;
+            CPrint.NullMessage(this);
+            enabled = false;
+            return;
         }
     }
 
-    public void ActiveState(Transform target)
-    {
-        switch (_monsterState)
-        {
-            case EMonsterState.Idle:
-                break;
-            case EMonsterState.Move:
-                break;
-            case EMonsterState.Move_Target:
-                Vector3 dir = (target.position - transform.position).normalized;
-                _monster.Move(dir);
-                break;
-            case EMonsterState.Attack:
-                break;
-            default:
-                break;
-        }
-    }
+    public abstract void ChangeState();
+
+    public abstract void ActiveState();
 }
