@@ -512,7 +512,6 @@ GameObject:
   - component: {fileID: 1826564078891311700}
   - component: {fileID: 5634470907279000981}
   - component: {fileID: 7889181365194945453}
-  - component: {fileID: -3019653664656789866}
   - component: {fileID: 6015232817468538513}
   m_Layer: 6
   m_Name: Goblin
@@ -3422,7 +3421,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d97124a842a03d74ea54ff62230bf95b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _entityDataSO: {fileID: 11400000, guid: 6ee83c15179c8f74aaad26f26f80258a, type: 2}
+  _entityDataSO: {fileID: 11400000, guid: 69b61f06c6864b148a3aae0f4df73b53, type: 2}
   _entityVisual: {fileID: 7889181365194945453}
   _spum: {fileID: 1826564078891311700}
   _currentHealth: 0
@@ -3470,18 +3469,6 @@ MonoBehaviour:
   - {fileID: 4810846793687522131}
   - {fileID: 3804081443080250335}
   - {fileID: 5491086372345146459}
---- !u!114 &-3019653664656789866
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1287720034973834353}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 988ef31c4408df245aab039f48e1a5ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!135 &6015232817468538513
 SphereCollider:
   m_ObjectHideFlags: 0

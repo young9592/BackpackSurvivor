@@ -22,10 +22,14 @@ public class CMonsterDataSO : CEntityDataSO
 
 	[Header("Monster AI")]
 	[SerializeField] private EMonsterAI _monsterAI = EMonsterAI.Chaser;
+
+	[Header("Range")]
+	[SerializeField] private float _rangeDist = 5f;
 	#endregion
 
 	#region Property
 	public EMonsterTier MonsterTier => _monsterTier;
 	public EMonsterAI MonsterAI => _monsterAI;
+	public float RangeDist => _rangeDist;
 	#endregion
 }

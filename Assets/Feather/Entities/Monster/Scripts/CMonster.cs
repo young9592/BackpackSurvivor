@@ -15,7 +15,25 @@ public class CMonster : CEntity
     public new int MaxHealth => Mathf.CeilToInt(_entityDataSO.MaxHealth * _multiplier);
     public EMonsterTier MonsterTier => (_entityDataSO as CMonsterDataSO).MonsterTier;
     public EMonsterAI MonsterAI => (_entityDataSO as CMonsterDataSO).MonsterAI;
+    public float MonsterRangeDist => (_entityDataSO as CMonsterDataSO).RangeDist;
     #endregion
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        switch (MonsterAI)
+        {
+            case EMonsterAI.Chaser:
+                gameObject.AddComponent<CChaserAI>();
+                break;
+            case EMonsterAI.Ranger:
+                gameObject.AddComponent<CRangerAI>();
+                break;
+            default:
+                break;
+        }
+    }
 
     public void Initialize(float multiplier = 1f)
     {
@@ -68,7 +86,7 @@ public class CMonster : CEntity
 
         if (isMoving)
         {
-            transform.position += moveDir.normalized * _currentMoveSpeed * Time.deltaTime;
+            transform.position += _currentMoveSpeed * Time.deltaTime * moveDir;
 
             //2. 방향에 맞춰 이미지 조정
             if (moveDir.x > 0f)

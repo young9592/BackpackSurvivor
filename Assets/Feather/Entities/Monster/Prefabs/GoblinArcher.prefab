@@ -1454,7 +1454,6 @@ GameObject:
   - component: {fileID: 6349605932403823407}
   - component: {fileID: -7968739389461868800}
   - component: {fileID: -2427043520415306188}
-  - component: {fileID: -5330129780075390054}
   - component: {fileID: -4125349177607329310}
   m_Layer: 6
   m_Name: GoblinArcher
@@ -3501,18 +3500,6 @@ MonoBehaviour:
   _bodyRoot: {fileID: 3287973639169309162}
   _material: {fileID: -876546973899608171, guid: 94fd01b2d2199c84b90a22243020a335, type: 3}
   _sprites: []
---- !u!114 &-5330129780075390054
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4053185775303409238}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 988ef31c4408df245aab039f48e1a5ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!135 &-4125349177607329310
 SphereCollider:
   m_ObjectHideFlags: 0

@@ -3408,7 +3408,6 @@ GameObject:
   - component: {fileID: 4834919693019241566}
   - component: {fileID: -5429843954146190054}
   - component: {fileID: 8257853697857236530}
-  - component: {fileID: 4435420329856181539}
   - component: {fileID: 4386676618736681013}
   m_Layer: 6
   m_Name: GoblinShaman
@@ -6286,18 +6285,6 @@ MonoBehaviour:
   - {fileID: 4922382709609117945}
   - {fileID: 2671570265284597740}
   - {fileID: 1777691795279134497}
---- !u!114 &4435420329856181539
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5492953480707648318}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 988ef31c4408df245aab039f48e1a5ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!135 &4386676618736681013
 SphereCollider:
   m_ObjectHideFlags: 0

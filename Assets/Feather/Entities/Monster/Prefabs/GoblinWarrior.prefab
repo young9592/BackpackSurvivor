@@ -1873,7 +1873,6 @@ GameObject:
   - component: {fileID: 6801015706054681891}
   - component: {fileID: -6896154214299169878}
   - component: {fileID: -909075438062883061}
-  - component: {fileID: -8662493148740491979}
   - component: {fileID: -1357878907298009774}
   m_Layer: 6
   m_Name: GoblinWarrior
@@ -4911,18 +4910,6 @@ MonoBehaviour:
   _bodyRoot: {fileID: 914878062701491336}
   _material: {fileID: -876546973899608171, guid: 94fd01b2d2199c84b90a22243020a335, type: 3}
   _sprites: []
---- !u!114 &-8662493148740491979
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4262385648237700872}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 988ef31c4408df245aab039f48e1a5ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!135 &-1357878907298009774
 SphereCollider:
   m_ObjectHideFlags: 0
