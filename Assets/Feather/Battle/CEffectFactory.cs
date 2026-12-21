@@ -5,8 +5,14 @@ public enum EEffectId
 {
     None,
     Projectile_Magic,
+    Projectile_Magic_Hit,
     PRojectile_Fire,
+    PRojectile_Fire_Hit,
     Projectile_Ice,
+    Projectile_Ice_Hit,
+    Projectile_Light,
+    Projectile_Light_Hit,
+    Projectile_Light_NoHitEffect,
 }
 
 [System.Serializable]
@@ -45,7 +51,7 @@ public class CEffectFactory : MonoBehaviour
 
         _instance = this;
 
-        for (int i = 0; i < _entries.Count;i++)
+        for (int i = 0; i < _entries.Count; i++)
         {
             if (_entries[i] == null || _entries[i].Pool == null)
             {
@@ -71,7 +77,7 @@ public class CEffectFactory : MonoBehaviour
         }
     }
 
-    public void CreateEffect(EEffectId id, Vector3 pos, Vector3 rot = default, float lifeTime = 0f)
+    public void CreateEffect(EEffectId id, FireContext fireContext, ETargetSelection selection, EffectContext effectContext, Vector3 pos, Vector3 rot = default, float lifeTime = 0f)
     {
         if (!_objectPools.TryGetValue(id, out CObjectPool pool))
         {
@@ -86,7 +92,34 @@ public class CEffectFactory : MonoBehaviour
             return;
         }
 
+        if (spawnEffect.TryGetComponent(out CEffect effect))
+        {
+            effect.Initialize(fireContext, selection, effectContext);
+        }
+
         spawnEffect.SetActive(true);
     }
 
+    public void CreateBuffEffect(EEffectId id, FireContext fireContext, ETargetSelection selection, EffectContext effectContext, Vector3 pos, Vector3 rot = default, float lifeTime = 0f)
+    {
+        if (!_objectPools.TryGetValue(id, out CObjectPool pool))
+        {
+            CPrint.NotFind($"{id}");
+            return;
+        }
+
+        GameObject spawnEffect = pool.SpawnTargetObject(fireContext.ownerTr, lifeTime);
+
+        if (spawnEffect == null)
+        {
+            return;
+        }
+
+        if (spawnEffect.TryGetComponent(out CEffect effect))
+        {
+            effect.Initialize(fireContext, selection, effectContext);
+        }
+
+        spawnEffect.SetActive(true);
+    }
 }

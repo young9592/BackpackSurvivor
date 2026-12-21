@@ -99,7 +99,7 @@ public class CPlayer : CEntity
         }
     }
 
-    private void TakeDamage(int damage)
+    public void TakeDamage(int damage)
     {
         _currentHealth -= Mathf.Max(1, damage - _currentDefense);
         _currentHealth = Mathf.Max(0, _currentHealth);

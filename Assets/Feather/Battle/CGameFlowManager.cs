@@ -151,6 +151,18 @@ public class CGameFlowManager : MonoBehaviour
                 i = i - 1;
             }
         }
+
+        for (int i = 0; i < 30; i++)
+        {
+            Vector3 spawnPos = _player.transform.position + new Vector3(Random.Range(-20f, 20f), 0, Random.Range(-20f, 20f));
+            bool spawnComplited = _monsterFactory.SpawnMonster(EEntityId.GoblinArcher, spawnPos);
+            
+            // 재소환 시도
+            if (!spawnComplited)
+            {
+                i = i - 1;
+            }
+        }
     }
 
     private void CheckSaveData()

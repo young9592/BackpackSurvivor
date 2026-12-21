@@ -18,7 +18,7 @@ public class CItem
     private float _currentDelay = 0f;
     private int _currentProjectileCount = 0;
     private float _currentProjectileSpeed = 0f;
-    private int _nextTime = 0;
+    private float _nextTime = 0;
     #endregion
 
     #region Property
@@ -89,8 +89,11 @@ public class CItem
             return;
         }
 
+        _nextTime = Time.time + _currentDelay;
+
         FireContext fireContext = new(ownerTr, _currentDamage,_currentProjectileCount,_currentProjectileSpeed);
         
         _itemDataSO.FireStrategy.Fire(fireContext);
+
     }
 }

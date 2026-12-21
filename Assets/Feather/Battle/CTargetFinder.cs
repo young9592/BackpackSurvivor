@@ -1,5 +1,14 @@
 using UnityEngine;
 
+
+public enum ETargetSelection
+{
+    None,           // 타겟 없음
+    Nearest,        // 가장 가까운 적
+    Farthest,       // 가장 먼 적
+    Random,         // 무작위 적
+    Player,         // 플레이어
+}
 public class CTargetFinder : MonoBehaviour
 {
     #region Field
@@ -24,6 +33,9 @@ public class CTargetFinder : MonoBehaviour
                 return Farthest(position);
             case ETargetSelection.Random:
                 return FindRandom();
+            case ETargetSelection.Player:
+                return MonsterManager.PlayerTr;
+                break;
             default:
                 return null;
         }

@@ -20,3 +20,5 @@ MonoBehaviour:
   _baseMoveSpeed: 3
   _prefab: {fileID: 6610449062935356643, guid: 4f0fa6167b5c3a243928a4ba66d2a0f9, type: 3}
   _monsterTier: 2
+  _monsterAI: 0
+  _rangeDist: 0

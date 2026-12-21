@@ -239,4 +239,25 @@ public class CObjectPool : MonoBehaviour
         }
         return spawnObject;
     }
+
+    public GameObject SpawnTargetObject(Transform spawnOwner, float lifeTime = 0f)
+    {
+        GameObject spawnObject = GetSpawnObjectFromPool();
+
+        if (_aliveObjects.Contains(spawnObject))
+        {
+            CPrint.Warn($"[{spawnObject.name}]: 중복 스폰 감지");
+            return null;
+        }
+
+        spawnObject.transform.SetParent(spawnOwner);
+
+        _aliveObjects.Add(spawnObject);
+
+        if (_useLifeTime)
+        {
+            _lifeMap[spawnObject] = lifeTime <= 0f ? _lifeTime : lifeTime;
+        }
+        return spawnObject;
+    }
 }

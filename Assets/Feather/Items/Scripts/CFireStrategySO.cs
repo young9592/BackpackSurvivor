@@ -23,10 +23,4 @@ public struct FireContext
     }
 }
 
-public enum ETargetSelection
-{
-    None,           // 타겟 없음
-    Nearest,        // 가장 가까운 적
-    Farthest,       // 가장 먼 적
-    Random,         // 무작위 적
-}
+

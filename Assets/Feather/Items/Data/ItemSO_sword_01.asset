@@ -16,6 +16,12 @@ MonoBehaviour:
   _name: Sword
   _baseDamage: 1
   _baseDelay: 1
+  _baseProjectileCount: 1
+  _baseProjectileSpeed: 5
   _itemSprite: {fileID: 21300000, guid: 27428f826bad840f9bdbc88d5dcbfa6c, type: 3}
   _gridSize: {x: 1, y: 2}
-  _fireStrategy: {fileID: 0}
+  _fireStrategy: {fileID: 11400000, guid: d756995d86cc00344a3e5bbf96d32023, type: 2}
+  _damageMultiplier: 1.8
+  _delayMultiplier: 0.8
+  _projectileCountMultiplier: 2
+  _projectileSpeedMultiplier: 1.2

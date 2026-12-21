@@ -123,7 +123,7 @@ public class CMonsterManager : MonoBehaviour
             return false;
         }
 
-        MonsterEntry entry = new MonsterEntry(tr, monster, ai);
+        MonsterEntry entry = new(tr, monster, ai);
         
         _monsters.Add(entry);
 
