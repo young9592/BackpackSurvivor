@@ -1,6 +1,5 @@
 using System;
 using Cysharp.Threading.Tasks;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class CMonster : CEntity
@@ -9,13 +8,19 @@ public class CMonster : CEntity
     private float _multiplier = 1f;
 
     private PlayerState _currentState;
+
+    private float _pushPower = 2f;
+    private float _pushRange;
+
     #endregion
 
     #region Property
     public new int MaxHealth => Mathf.CeilToInt(_entityDataSO.MaxHealth * _multiplier);
-    public EMonsterTier MonsterTier => (_entityDataSO as CMonsterDataSO).MonsterTier;
-    public EMonsterAI MonsterAI => (_entityDataSO as CMonsterDataSO).MonsterAI;
-    public float MonsterRangeDist => (_entityDataSO as CMonsterDataSO).RangeDist;
+    public CMonsterDataSO MonsterDataSO => _entityDataSO as CMonsterDataSO;
+    public EMonsterTier MonsterTier => MonsterDataSO.MonsterTier;
+    public EMonsterAI MonsterAI => MonsterDataSO.MonsterAI;
+    public float MonsterRangeDist => MonsterDataSO.RangeDist;
+    public float PushRange => _pushRange;
     #endregion
 
     protected override void Awake()
@@ -33,7 +38,43 @@ public class CMonster : CEntity
             default:
                 break;
         }
+
+        _pushRange = gameObject.GetComponent<SphereCollider>().radius;
+        _pushPower = BaseMoveSpeed * 2f;
     }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (other == null)
+        {
+            return;
+        }
+
+        if (other.gameObject.layer != LayerMask.NameToLayer("Monster"))
+        {
+            return;
+        }
+
+        if (!other.TryGetComponent(out CMonster orherMonster))
+        {
+            return;
+        }
+
+
+        Vector3 dist = transform.position - other.gameObject.transform.position;
+        dist.y = 0f;
+
+        if (dist.sqrMagnitude < 0.0001f)
+        {
+            return;
+        }
+
+        float overlap = Mathf.Max(0f, _pushRange + orherMonster.PushRange);
+        float force = overlap * _pushPower;
+
+        transform.position += dist.normalized * force * Time.fixedDeltaTime;
+    }
+
 
     public void Initialize(float multiplier = 1f)
     {
@@ -46,7 +87,7 @@ public class CMonster : CEntity
         _isDead = false;
     }
 
-    public void Attack()
+    public void Attack(Transform playerTr)
     {
         if (_isDead)
         {
@@ -68,10 +109,25 @@ public class CMonster : CEntity
                 break;
         }
 
-        if (_currentState != nextState)
+        Vector3 dir = (playerTr.position - transform.position).normalized;
+
+        if (dir.x > 0f)
         {
-            _currentState = nextState;
-            _spum.PlayAnimation(nextState, index);
+            _entityVisual.SetFlipX(true);
+        }
+        else if (dir.x < 0f)
+        {
+            _entityVisual.SetFlipX(false);
+        }
+
+        _currentState = nextState;
+        _spum.PlayAnimation(nextState, index);
+
+        if (MonsterAI == EMonsterAI.Ranger)
+        {
+            FireContext fireContext = new(transform, _currentDamage, MonsterDataSO.ProjectileCount, MonsterDataSO.ProjectileSpeed);
+            EffectContext effectContext = new(EEffectType.Projectile, MonsterDataSO.ProjectileMovement, MonsterDataSO.ProjectileCollision);
+            CEffectFactory.Instance.CreateEffect(MonsterDataSO.ProjectileId, fireContext, MonsterDataSO.TargetSelection, effectContext, transform.position);
         }
     }
     public void Move(Vector3 moveDir)
@@ -109,11 +165,20 @@ public class CMonster : CEntity
         }
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(Vector3 hitEffectPos, int damage)
     {
+        if (_isDead)
+        {
+            return;
+        }
+
         _currentHealth -= Mathf.Max(1, damage - _currentDefense);
 
         _currentHealth = Mathf.Max(0, _currentHealth);
+
+        Vector3 dir = transform.position - hitEffectPos;
+
+        transform.position += dir.normalized * 0.2f;
 
         _entityVisual.HitEffect();
 
@@ -130,6 +195,7 @@ public class CMonster : CEntity
         await UniTask.Delay(TimeSpan.FromSeconds(1));
         gameObject.SetActive(false);
     }
+
 
 
 }

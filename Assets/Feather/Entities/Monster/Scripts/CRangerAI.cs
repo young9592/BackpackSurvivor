@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class CRangerAI : CMonsterAI
 {
+    #region Field
+    private float _nextTime = 0f;
+    #endregion
+
     public override void ChangeState()
     {
         if (_player == null || _playerTr == null)
@@ -20,9 +24,17 @@ public class CRangerAI : CMonsterAI
         if (targetDist > _monster.MonsterRangeDist)
         {
             _monsterState = EMonsterState.Chase;
+            return;
         }
 
-        _monsterState = EMonsterState.Attack;
+        if (_nextTime > Time.time)
+        {
+            _monsterState = EMonsterState.Idle;
+        }
+        else
+        {
+            _monsterState = EMonsterState.Attack;
+        }
 
     }
     public override void ActiveState()
@@ -44,7 +56,11 @@ public class CRangerAI : CMonsterAI
                 _monster.Move(dir);
                 break;
             case EMonsterState.Attack:
-                _monster.Attack();
+                if (_nextTime <= Time.time)
+                {
+                    _nextTime = Time.time + _monster.MonsterDataSO.RangeDelay;
+                    _monster.Attack(_playerTr);
+                }
                 break;
             default:
                 break;

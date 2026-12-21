@@ -93,7 +93,7 @@ public class CEntityVisual : MonoBehaviour
             }
 
             _sprites[i].GetPropertyBlock(_propertyBlock);
-            _propertyBlock.SetFloat(_triggerId, Time.time);
+            _propertyBlock.SetFloat(_triggerId, Time.timeSinceLevelLoad);
             _sprites[i].SetPropertyBlock(_propertyBlock);
         }
     }
