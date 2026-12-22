@@ -87,11 +87,12 @@ public class CMonster : CEntity
         _isDead = false;
     }
 
-    public void Attack(Transform playerTr)
+    // 오로지 애니메이션만 처리. 실제 작업은 AI에서 동작
+    public bool Attack(Transform playerTr)
     {
         if (_isDead)
         {
-            return;
+            return false;
         }
 
         PlayerState nextState = PlayerState.ATTACK;
@@ -123,12 +124,7 @@ public class CMonster : CEntity
         _currentState = nextState;
         _spum.PlayAnimation(nextState, index);
 
-        if (MonsterAI == EMonsterAI.Ranger)
-        {
-            FireContext fireContext = new(transform, _currentDamage, MonsterDataSO.ProjectileCount, MonsterDataSO.ProjectileSpeed);
-            EffectContext effectContext = new(EEffectType.Projectile, MonsterDataSO.ProjectileMovement, MonsterDataSO.ProjectileCollision);
-            CEffectFactory.Instance.CreateEffect(MonsterDataSO.ProjectileId, fireContext, MonsterDataSO.TargetSelection, effectContext, transform.position);
-        }
+        return true;
     }
     public void Move(Vector3 moveDir)
     {

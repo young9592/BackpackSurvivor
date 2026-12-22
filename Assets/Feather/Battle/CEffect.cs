@@ -48,25 +48,25 @@ public class CEffect : MonoBehaviour
 
     #region Field
     private FireContext _fireContext;
-    private ETargetSelection _targetSelection;
+    private Transform _targetTr;
     private EffectContext _effectContext;
+    private Vector3 _offsetPos;
 
     private string _targetLayerName;
-    private Transform _target;
     private Vector3 _targetPos;
     private HashSet<GameObject> _hitList = new();
     #endregion
 
-    public void Initialize(FireContext fireContext, ETargetSelection selection, EffectContext effectContext)
+    public void Initialize(FireContext fireContext, Transform targetTr, EffectContext effectContext, Vector3 offsetPos)
     {
 
         _fireContext = fireContext;
-        _targetSelection = selection;
+        _targetTr = targetTr;
         _effectContext = effectContext;
+        _offsetPos = offsetPos;
 
-        _target = CTargetFinder.FindTarget(_targetSelection, fireContext.ownerTr.position);
 
-        if (_target == null)
+        if (_targetTr == null)
         {
             Vector3 randomDir = Random.insideUnitSphere;
             randomDir.y = 0;
@@ -76,7 +76,7 @@ public class CEffect : MonoBehaviour
         }
         else
         {
-            _targetPos = _target.position;
+            _targetPos = _targetTr.position + _offsetPos;
         }
 
         if (_fireContext.ownerTr.gameObject.layer == LayerMask.NameToLayer("Player"))
@@ -126,7 +126,7 @@ public class CEffect : MonoBehaviour
             case EProjectileMovement.Straight:
                 break;
             case EProjectileMovement.Homing:
-                _targetPos = _target.position;
+                _targetPos = _targetTr.position;
                 break;
             case EProjectileMovement.Spiral:
                 break;
@@ -171,9 +171,8 @@ public class CEffect : MonoBehaviour
                 return;
             }
 
-            CallHitEffect();
+            CallHitEffect(obj.transform.position);
             monster.TakeDamage(transform.position, _fireContext.damage);
-            gameObject.SetActive(false);
         }
         else if (_targetLayerName == "Player")
         {
@@ -182,15 +181,31 @@ public class CEffect : MonoBehaviour
                 return;
             }
 
-            CallHitEffect();
+            CallHitEffect(player.gameObject.transform.position);
             player.TakeDamage(_fireContext.damage);
-            gameObject.SetActive(false);
         }
 
         _hitList.Add(obj);
+
+        switch (_effectContext.collision)
+        {
+            case EProjectileCollision.None:
+                break;
+            case EProjectileCollision.SingleHit:
+                gameObject.SetActive(false);
+                break;
+            case EProjectileCollision.Piercing:
+                break;
+            case EProjectileCollision.Explosive:
+                //TODO: Å¸°Ý½Ã Æø¹ß ÀÌÆåÆ® Ãß°¡
+                gameObject.SetActive(false);
+                break;
+            default:
+                break;
+        }
     }
 
-    private void CallHitEffect()
+    private void CallHitEffect(Vector3 hitPos)
     {
         switch (_hitEffectId)
         {
@@ -198,7 +213,7 @@ public class CEffect : MonoBehaviour
             case EEffectId.PRojectile_Fire_Hit:
             case EEffectId.Projectile_Ice_Hit:
             case EEffectId.Projectile_Light_Hit:
-                CEffectFactory.Instance.CreateEffect(_hitEffectId, _fireContext, _targetSelection, _effectContext, transform.position);
+                CEffectFactory.Instance.CreateHitEffect(_hitEffectId, hitPos);
                 break;
             default:
                 break;

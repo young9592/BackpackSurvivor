@@ -10,10 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2a544e340256ad84b88d91bf8f89ce3f, type: 3}
-  m_Name: CSingleFireStratagySO_Magic
+  m_Name: CSingleFireStratagySO_Slash_Normal
   m_EditorClassIdentifier: 
-  _effectId: 1
+  _effectId: 9
   _targetSelection: 1
   _type: 0
   _movement: 0
-  _collision: 1
+  _collision: 2
+  _spacing: 0.5
