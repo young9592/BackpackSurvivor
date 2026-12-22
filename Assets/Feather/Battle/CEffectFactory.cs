@@ -12,7 +12,8 @@ public enum EEffectId
     Projectile_Ice_Hit,
     Projectile_Light,
     Projectile_Light_Hit,
-    Projectile_Light_NoHitEffect,
+    Slash_Normal,
+
 }
 
 [System.Serializable]
@@ -77,7 +78,7 @@ public class CEffectFactory : MonoBehaviour
         }
     }
 
-    public void CreateEffect(EEffectId id, FireContext fireContext, ETargetSelection selection, EffectContext effectContext, Vector3 pos, Vector3 rot = default, float lifeTime = 0f)
+    public void CreateEffect(EEffectId id, FireContext fireContext, Transform targetTr, EffectContext effectContext, Vector3 offsetPos = default, Vector3 rot = default, float lifeTime = 0f)
     {
         if (!_objectPools.TryGetValue(id, out CObjectPool pool))
         {
@@ -85,7 +86,7 @@ public class CEffectFactory : MonoBehaviour
             return;
         }
 
-        GameObject spawnEffect = pool.SpawnObject(pos, rot, lifeTime);
+        GameObject spawnEffect = pool.SpawnObject(fireContext.ownerTr.position + offsetPos, rot, lifeTime);
 
         if (spawnEffect == null)
         {
@@ -94,12 +95,31 @@ public class CEffectFactory : MonoBehaviour
 
         if (spawnEffect.TryGetComponent(out CEffect effect))
         {
-            effect.Initialize(fireContext, selection, effectContext);
+            effect.Initialize(fireContext, targetTr, effectContext, offsetPos);
         }
 
         spawnEffect.SetActive(true);
     }
 
+    public void CreateHitEffect(EEffectId id, Vector3 hitPos)
+    {
+        if (!_objectPools.TryGetValue(id, out CObjectPool pool))
+        {
+            CPrint.NotFind($"{id}");
+            return;
+        }
+
+        GameObject spawnEffect = pool.SpawnObject(hitPos, default);
+
+        if (spawnEffect == null)
+        {
+            return;
+        }
+
+        spawnEffect.SetActive(true);
+    }
+
+    /*
     public void CreateBuffEffect(EEffectId id, FireContext fireContext, ETargetSelection selection, EffectContext effectContext, Vector3 pos, Vector3 rot = default, float lifeTime = 0f)
     {
         if (!_objectPools.TryGetValue(id, out CObjectPool pool))
@@ -122,4 +142,5 @@ public class CEffectFactory : MonoBehaviour
 
         spawnEffect.SetActive(true);
     }
+    */
 }

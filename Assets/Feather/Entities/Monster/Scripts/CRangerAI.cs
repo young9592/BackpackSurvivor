@@ -58,8 +58,15 @@ public class CRangerAI : CMonsterAI
             case EMonsterState.Attack:
                 if (_nextTime <= Time.time)
                 {
-                    _nextTime = Time.time + _monster.MonsterDataSO.RangeDelay;
-                    _monster.Attack(_playerTr);
+                    if (_monster.Attack(_playerTr))
+                    {
+                        if (_monster.MonsterAI == EMonsterAI.Ranger)
+                        {
+                            FireContext fireContext = new(transform, _monster.CurrentDamage, _monster.MonsterDataSO.ProjectileCount, _monster.MonsterDataSO.ProjectileSpeed);
+                            _monster.MonsterDataSO.FireStrategy.Fire(fireContext);
+                            _nextTime = Time.time + _monster.MonsterDataSO.RangeDelay;
+                        }
+                    }
                 }
                 break;
             default:

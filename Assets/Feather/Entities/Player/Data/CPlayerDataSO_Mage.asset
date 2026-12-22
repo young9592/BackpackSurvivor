@@ -23,14 +23,6 @@ MonoBehaviour:
   _baseInvincibilityDuration: 2
   _initItem:
   - {fileID: 11400000, guid: eb82d8fea63de4640b5c962d0e6624ff, type: 2}
-  - {fileID: 11400000, guid: a56e6649b0a4e2b44a4735baf8e1c086, type: 2}
-  - {fileID: 11400000, guid: eb82d8fea63de4640b5c962d0e6624ff, type: 2}
-  - {fileID: 11400000, guid: eb82d8fea63de4640b5c962d0e6624ff, type: 2}
-  - {fileID: 11400000, guid: eb82d8fea63de4640b5c962d0e6624ff, type: 2}
-  - {fileID: 11400000, guid: eb82d8fea63de4640b5c962d0e6624ff, type: 2}
-  - {fileID: 11400000, guid: eb82d8fea63de4640b5c962d0e6624ff, type: 2}
-  - {fileID: 11400000, guid: eb82d8fea63de4640b5c962d0e6624ff, type: 2}
-  - {fileID: 11400000, guid: eb82d8fea63de4640b5c962d0e6624ff, type: 2}
-  - {fileID: 11400000, guid: eb82d8fea63de4640b5c962d0e6624ff, type: 2}
+  - {fileID: 11400000, guid: 3a279aac1a792d54d8c18c1c6325162c, type: 2}
   _description: "\uCCB4\uB825\uC774 \uC801\uC9C0\uB9CC \uBB34\uC801 \uC2DC\uAC04\uC774
     \uAE41\uB2C8\uB2E4."

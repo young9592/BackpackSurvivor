@@ -1,4 +1,3 @@
-using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
@@ -8,7 +7,7 @@ public class CSingleFireStrategySO : CFireStrategySO
     #region Inspector
     [Header("Effect ID")]
     [SerializeField] private EEffectId _effectId;
-    
+
     [Header("Target Selection")]
     [SerializeField] private ETargetSelection _targetSelection = ETargetSelection.None;
 
@@ -16,22 +15,39 @@ public class CSingleFireStrategySO : CFireStrategySO
     [SerializeField] private EEffectType _type;
     [SerializeField] private EProjectileMovement _movement;
     [SerializeField] private EProjectileCollision _collision;
+
+    [Header("Space Offset")]
+    [SerializeField] private float _spacing = 0.5f;
     #endregion
 
     #region Field
     private EffectContext _effectContext;
     #endregion
 
-    private void Awake()
-    {
-        _effectContext = new EffectContext(_type, _movement, _collision);
-    }
 
     public override async UniTask Fire(FireContext fireContext)
     {
-        Vector3 spawnPos = fireContext.ownerTr.position;
+        _effectContext = new EffectContext(_type, _movement, _collision);
 
-        CEffectFactory.Instance.CreateEffect(_effectId, fireContext, _targetSelection, _effectContext, spawnPos);
+        Transform targetTr = CTargetFinder.FindTarget(_targetSelection, fireContext.ownerTr.position);
+
+        if (targetTr == null)
+        {
+            return;
+        }
+
+        Vector3 dir = (targetTr.position - fireContext.ownerTr.position).normalized;
+
+        Vector3 right = Vector3.Cross(Vector3.up, dir).normalized;
+
+        for (int i = 0; i < fireContext.projectileCount; i++)
+        {
+            float offset = (i - (fireContext.projectileCount - 1) *  0.5f) * _spacing;
+
+            Vector3 offsetPos = right * offset;
+
+            CEffectFactory.Instance.CreateEffect(_effectId, fireContext, targetTr, _effectContext, offsetPos);
+        }
 
         await UniTask.NextFrame();
     }
