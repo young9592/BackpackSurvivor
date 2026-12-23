@@ -260,4 +260,37 @@ public class CObjectPool : MonoBehaviour
         }
         return spawnObject;
     }
+    public GameObject SpawnUIObject(Vector3 spawnPos, float lifeTime = 0f)
+    {
+        GameObject spawnObject = GetSpawnObjectFromPool();
+
+        if (_aliveObjects.Contains(spawnObject))
+        {
+            CPrint.Warn($"[{spawnObject.name}]: 중복 스폰 감지");
+            return null;
+        }
+
+        _aliveObjects.Add(spawnObject);
+
+        if (_useLifeTime)
+        {
+            _lifeMap[spawnObject] = lifeTime <= 0f ? _lifeTime : lifeTime;
+        }
+
+        spawnObject.transform.SetParent(_spawnRoot);
+
+        /*
+        Vector3 screenPos = Camera.main.WorldToScreenPoint(spawnPos);
+
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(drawCanvas.GetComponent<RectTransform>(), screenPos, drawCanvas.worldCamera, out Vector2 localPoint);
+
+        RectTransform rectTr =  spawnObject.GetComponent<RectTransform>();
+        
+        rectTr.localPosition = localPoint;
+        */
+
+        spawnObject.transform.position = spawnPos + _offset;
+
+        return spawnObject;
+    }
 }

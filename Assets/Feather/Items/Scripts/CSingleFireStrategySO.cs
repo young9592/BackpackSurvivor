@@ -1,7 +1,7 @@
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "CSingleFireStratagySO_", menuName = "Data/FireStratagy")]
+[CreateAssetMenu(fileName = "CSingleFireStratagySO_", menuName = "Data/FireStratagy/Single")]
 public class CSingleFireStrategySO : CFireStrategySO
 {
     #region Inspector

@@ -168,7 +168,11 @@ public class CMonster : CEntity
             return;
         }
 
-        _currentHealth -= Mathf.Max(1, damage - _currentDefense);
+        int totalDamage = Mathf.Max(1, damage - _currentDefense);
+
+        CDamagePopupManager.Instance.ShowDamage(gameObject.transform.position, totalDamage);
+
+        _currentHealth -= totalDamage;
 
         _currentHealth = Mathf.Max(0, _currentHealth);
 
@@ -191,7 +195,4 @@ public class CMonster : CEntity
         await UniTask.Delay(TimeSpan.FromSeconds(1));
         gameObject.SetActive(false);
     }
-
-
-
 }

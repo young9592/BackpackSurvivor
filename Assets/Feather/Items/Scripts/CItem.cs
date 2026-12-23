@@ -1,4 +1,3 @@
-using System.Threading;
 using UnityEngine;
 
 public class CItem
@@ -40,7 +39,7 @@ public class CItem
     public void SetCurrentState()
     {
         _currentDamage = Mathf.CeilToInt(_itemDataSO.BaseDamage * Mathf.Pow(_itemDataSO.DamageMultiplier, _mergeLevel - 1));
-        _currentDelay = Mathf.CeilToInt(_itemDataSO.BaseDelay * Mathf.Pow(_itemDataSO.DelayMultiplier, _mergeLevel - 1));
+        _currentDelay = _itemDataSO.BaseDelay * Mathf.Pow(_itemDataSO.DelayMultiplier, _mergeLevel - 1);
         _currentProjectileCount = Mathf.CeilToInt(_itemDataSO.BaseProjectileCount * Mathf.Pow(_itemDataSO.BaseProjectileCount, _mergeLevel - 1));
         _currentProjectileSpeed = Mathf.CeilToInt(_itemDataSO.BaseProjectileSpeed * Mathf.Pow(_itemDataSO.BaseProjectileSpeed, _mergeLevel - 1));
     }
