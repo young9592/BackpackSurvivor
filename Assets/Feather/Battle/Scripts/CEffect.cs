@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public enum EEffectType
 {
-    Projectile,
+    Projectile_Target,
+    Projectile_Direction,
     Tile,
     Buff,
 }
@@ -57,7 +57,7 @@ public class CEffect : MonoBehaviour
     private HashSet<GameObject> _hitList = new();
     #endregion
 
-    public void Initialize(FireContext fireContext, Transform targetTr, EffectContext effectContext, Vector3 offsetPos)
+    public void Initialize(FireContext fireContext, Transform targetTr, EffectContext effectContext, Vector3 offsetPos, float offsetAngle = 0f)
     {
 
         _fireContext = fireContext;
@@ -76,7 +76,25 @@ public class CEffect : MonoBehaviour
         }
         else
         {
-            _targetPos = _targetTr.position + _offsetPos;
+            Vector3 dir = _targetTr.position - transform.position;
+
+            dir = Quaternion.Euler(0, offsetAngle, 0) * dir;
+
+            switch (_effectContext.effectType)
+            {
+                case EEffectType.Projectile_Target:
+                    _targetPos = transform.position + dir + _offsetPos;
+                    break;
+                case EEffectType.Projectile_Direction:
+                    _targetPos = transform.position + dir * 100f + _offsetPos;
+                    break;
+                case EEffectType.Tile:
+                    break;
+                case EEffectType.Buff:
+                    break;
+                default:
+                    break;
+            }
         }
 
         if (_fireContext.ownerTr.gameObject.layer == LayerMask.NameToLayer("Player"))
@@ -98,9 +116,14 @@ public class CEffect : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (_effectContext.effectType != EEffectType.Projectile)
+        switch (_effectContext.effectType)
         {
-            return;
+            case EEffectType.Projectile_Target:
+            case EEffectType.Projectile_Direction:
+            case EEffectType.Tile:
+                break;
+            default:
+                return;
         }
 
         if (_hitList.Contains(other.gameObject))
@@ -116,9 +139,13 @@ public class CEffect : MonoBehaviour
 
     private void MoveEffect()
     {
-        if (_effectContext.effectType != EEffectType.Projectile)
+        switch (_effectContext.effectType)
         {
-            return;
+            case EEffectType.Projectile_Target:
+            case EEffectType.Projectile_Direction:
+                break;
+            default:
+                return;
         }
 
         switch (_effectContext.movement)

@@ -78,7 +78,7 @@ public class CEffectFactory : MonoBehaviour
         }
     }
 
-    public void CreateEffect(EEffectId id, FireContext fireContext, Transform targetTr, EffectContext effectContext, Vector3 offsetPos = default, Vector3 rot = default, float lifeTime = 0f)
+    public void CreateEffect(EEffectId id, FireContext fireContext, Transform targetTr, EffectContext effectContext, Vector3 offsetPos = default, float offsetAngle = 0f, Vector3 rot = default, float lifeTime = 0f)
     {
         if (!_objectPools.TryGetValue(id, out CObjectPool pool))
         {
@@ -95,7 +95,7 @@ public class CEffectFactory : MonoBehaviour
 
         if (spawnEffect.TryGetComponent(out CEffect effect))
         {
-            effect.Initialize(fireContext, targetTr, effectContext, offsetPos);
+            effect.Initialize(fireContext, targetTr, effectContext, offsetPos, offsetAngle);
         }
 
         spawnEffect.SetActive(true);
