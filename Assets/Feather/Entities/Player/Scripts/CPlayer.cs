@@ -9,6 +9,9 @@ public class CPlayer : CEntity
     private bool _isReady = false;
     private bool _isInvincibility = false;
     private float _nextInvincibleTime = 0f;
+
+    private float _pushPower = 2f;
+    private float _pushRange;
     #endregion
 
     #region Event
@@ -17,6 +20,7 @@ public class CPlayer : CEntity
 
     #region Property
     public bool IsReady => _isReady;
+    public float PushRange => _pushRange;
 
     #endregion
 
@@ -25,6 +29,9 @@ public class CPlayer : CEntity
         base.Awake();
 
         _tr = GetComponent<Transform>();
+
+        _pushRange = gameObject.GetComponent<SphereCollider>().radius;
+        _pushPower = BaseMoveSpeed * 2f;
     }
 
     private void Update()
@@ -128,15 +135,33 @@ public class CPlayer : CEntity
 
     private void OnTriggerStay(Collider other)
     {
-        if (_isInvincibility)
-        {
-            return;
-        }
+
 
         if (other.gameObject.layer == LayerMask.NameToLayer("Monster"))
         {
+            if (!other.TryGetComponent(out CMonster monster))
+            {
+                return;
+            }
 
-            CMonster monster = other.gameObject.GetComponent<CMonster>();
+            Vector3 dist = transform.position - other.gameObject.transform.position;
+            dist.y = 0f;
+
+            if (dist.sqrMagnitude < 0.0001f)
+            {
+                return;
+            }
+
+            float overlap = Mathf.Max(0f, _pushRange + monster.PushRange);
+            float force = overlap * _pushPower;
+
+            transform.position += dist.normalized * force * Time.fixedDeltaTime;
+
+            if (_isInvincibility)
+            {
+                return;
+            }
+
             int damage = monster.CurrentDamage;
 
             _isInvincibility = true;

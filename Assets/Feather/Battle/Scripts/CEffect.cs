@@ -22,7 +22,8 @@ public enum EProjectileCollision
     None,
     SingleHit,
     Piercing,
-    Explosive
+    Explosive,
+    ArriveExplosive,
 }
 
 public struct EffectContext
@@ -41,9 +42,12 @@ public struct EffectContext
 
 public class CEffect : MonoBehaviour
 {
-    #region Field
+    #region Inspector
     [Header("Hit Effect Id")]
     [SerializeField] private EEffectId _hitEffectId;
+
+    [Header("Explosive Area Effect Id")]
+    [SerializeField] private EEffectId _explosiveAreaEffectId;
     #endregion
 
     #region Field
@@ -55,6 +59,9 @@ public class CEffect : MonoBehaviour
     private string _targetLayerName;
     private Vector3 _targetPos;
     private HashSet<GameObject> _hitList = new();
+    private float _nextTime = 0f;
+    private float _delay = 1f;
+    private bool _isSpriteRenderer = false;
     #endregion
 
     public void Initialize(FireContext fireContext, Transform targetTr, EffectContext effectContext, Vector3 offsetPos, float offsetAngle = 0f)
@@ -65,6 +72,7 @@ public class CEffect : MonoBehaviour
         _effectContext = effectContext;
         _offsetPos = offsetPos;
 
+        _isSpriteRenderer = gameObject.TryGetComponent(out SpriteRenderer _);
 
         if (_targetTr == null)
         {
@@ -72,7 +80,27 @@ public class CEffect : MonoBehaviour
             randomDir.y = 0;
             randomDir.Normalize();
 
-            _targetPos = fireContext.ownerTr.position + randomDir * 10f;
+
+            Vector3 dir = (randomDir - transform.position).normalized;
+
+            dir = Quaternion.Euler(0, Random.Range(0, 360f), 0) * dir;
+
+            switch (_effectContext.effectType)
+            {
+                case EEffectType.Projectile_Target:
+                    _targetPos = transform.position + dir + _offsetPos;
+                    break;
+                case EEffectType.Projectile_Direction:
+                    _targetPos = transform.position + dir * 100f + _offsetPos;
+                    break;
+                case EEffectType.Tile:
+                    _nextTime = Time.time + _delay;
+                    break;
+                case EEffectType.Buff:
+                    break;
+                default:
+                    break;
+            }
         }
         else
         {
@@ -89,6 +117,7 @@ public class CEffect : MonoBehaviour
                     _targetPos = transform.position + dir * 100f + _offsetPos;
                     break;
                 case EEffectType.Tile:
+                    _nextTime = Time.time + _delay;
                     break;
                 case EEffectType.Buff:
                     break;
@@ -97,13 +126,14 @@ public class CEffect : MonoBehaviour
             }
         }
 
-        if (_fireContext.ownerTr.gameObject.layer == LayerMask.NameToLayer("Player"))
+        // TODO: 꼭 수정
+        if (_fireContext.ownerTr.gameObject.layer == LayerMask.NameToLayer("Monster"))
         {
-            _targetLayerName = "Monster";
+            _targetLayerName = "Player";
         }
         else
         {
-            _targetLayerName = "Player";
+            _targetLayerName = "Monster";
         }
 
         _hitList.Clear();
@@ -112,6 +142,16 @@ public class CEffect : MonoBehaviour
     private void Update()
     {
         MoveEffect();
+        ResetAreaEffectTimer();
+    }
+
+    private void OnDisable()
+    {
+        foreach (var trail in GetComponentsInChildren<TrailRenderer>(true))
+        {
+            trail.emitting = false;
+            trail.Clear();
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -124,6 +164,22 @@ public class CEffect : MonoBehaviour
                 break;
             default:
                 return;
+        }
+
+        switch (_effectContext.collision)
+        {
+            case EProjectileCollision.None:
+                break;
+            case EProjectileCollision.SingleHit:
+                break;
+            case EProjectileCollision.Piercing:
+                break;
+            case EProjectileCollision.Explosive:
+                break;
+            case EProjectileCollision.ArriveExplosive:
+                return;
+            default:
+                break;
         }
 
         if (_hitList.Contains(other.gameObject))
@@ -164,8 +220,12 @@ public class CEffect : MonoBehaviour
         }
 
         Vector3 dist = _targetPos - transform.position;
-        Vector3 dir = dist.normalized;
-        transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
+
+        if (!_isSpriteRenderer)
+        {
+            Vector3 dir = dist.normalized;
+            transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
+        }
 
         if (dist.sqrMagnitude <= 0.1f)
         {
@@ -180,7 +240,11 @@ public class CEffect : MonoBehaviour
     {
         switch (_effectContext.collision)
         {
-            case EProjectileCollision.Explosive:
+            case EProjectileCollision.ArriveExplosive:
+                FireContext fireContext = new(transform, _fireContext.damage, 1, 0);
+                EffectContext effectContext = new(EEffectType.Tile, EProjectileMovement.Straight, EProjectileCollision.Piercing);
+
+                CEffectFactory.Instance.CreateEffect(_explosiveAreaEffectId, fireContext, null, effectContext);
                 break;
             default:
                 break;
@@ -199,7 +263,7 @@ public class CEffect : MonoBehaviour
             }
 
             CallHitEffect(obj.transform.position);
-            monster.TakeDamage(transform.position, _fireContext.damage);
+            monster.TakeDamage(transform.position, Mathf.CeilToInt(_fireContext.damage * UnityEngine.Random.Range(0.8f, 1.5f)));
         }
         else if (_targetLayerName == "Player")
         {
@@ -227,6 +291,8 @@ public class CEffect : MonoBehaviour
                 //TODO: 타격시 폭발 이펙트 추가
                 gameObject.SetActive(false);
                 break;
+            case EProjectileCollision.ArriveExplosive:
+                break;
             default:
                 break;
         }
@@ -237,7 +303,7 @@ public class CEffect : MonoBehaviour
         switch (_hitEffectId)
         {
             case EEffectId.Projectile_Magic_Hit:
-            case EEffectId.PRojectile_Fire_Hit:
+            case EEffectId.Projectile_Fire_Hit:
             case EEffectId.Projectile_Ice_Hit:
             case EEffectId.Projectile_Light_Hit:
                 CEffectFactory.Instance.CreateHitEffect(_hitEffectId, hitPos);
@@ -245,6 +311,22 @@ public class CEffect : MonoBehaviour
             default:
                 break;
         }
+    }
+
+    private void ResetAreaEffectTimer()
+    {
+        if (_effectContext.effectType != EEffectType.Tile)
+        {
+            return;
+        }
+
+        if (_nextTime > Time.time)
+        {
+            return;
+        }
+
+        _nextTime = Time.time + _delay;
+        _hitList.Clear();
     }
 
 

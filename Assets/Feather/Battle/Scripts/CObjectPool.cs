@@ -98,7 +98,7 @@ public class CObjectPool : MonoBehaviour
         // 중복 처리된 개체
         if (!_alreadyPooled.Add(target))
         {
-            CPrint.Warn($"[{target}]: 중복 반환된 개체." );
+            CPrint.Warn($"[{target}]: 중복 반환된 개체.");
             return;
         }
 
@@ -216,7 +216,7 @@ public class CObjectPool : MonoBehaviour
         return extra;
     }
 
-    public GameObject SpawnObject(Vector3 spawnPos, Vector3 rot, float lifeTime = 0f)
+    public GameObject SpawnObject(Vector3 spawnPos, Vector3 rot = default, float lifeTime = 0f)
     {
         GameObject spawnObject = GetSpawnObjectFromPool();
 
@@ -227,7 +227,11 @@ public class CObjectPool : MonoBehaviour
         }
 
         spawnObject.transform.position = spawnPos + _offset;
-        spawnObject.transform.rotation = Quaternion.Euler(rot.x, rot.y, rot.z);
+
+        if (rot != default)
+        {
+            spawnObject.transform.rotation = Quaternion.Euler(rot.x, rot.y, rot.z);
+        }
 
         spawnObject.transform.SetParent(_spawnRoot);
 

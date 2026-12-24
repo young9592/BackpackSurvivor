@@ -16,9 +16,9 @@ MonoBehaviour:
   _name: Bow
   _baseDamage: 1
   _baseDelay: 0.3
-  _baseProjectileCount: 5
+  _baseProjectileCount: 3
   _baseProjectileSpeed: 8
-  _itemSprite: {fileID: 21300000, guid: 1242d9257f164482a9504def032942ed, type: 3}
+  _itemSprite: {fileID: 21300000, guid: f151e18e87451d04a9bc4002aa8a9ea6, type: 3}
   _gridSize: {x: 1, y: 2}
   _fireStrategy: {fileID: 11400000, guid: 8436a0f923df96f49a5f850c61e194d7, type: 2}
   _damageMultiplier: 1.8

@@ -54,6 +54,7 @@ public class CContainer : MonoBehaviour
         }
 
         _panelTr = _panel.GetComponent<RectTransform>();
+
         float width = _panelTr.rect.width;
         float height = _panelTr.rect.height;
 
@@ -89,7 +90,12 @@ public class CContainer : MonoBehaviour
         CPrint.Ready("Backpack Space");
         CPrint.Log(_spaceSize.ToString());
 
-        _containers.Add(_containerId, this);
+        _containers.TryAdd(_containerId, this);
+    }
+
+    private void OnDestroy()
+    {
+        _containers.Clear();
     }
     // 아이템 추가 [ 주로 획득 ]
     public bool TryAddItem(CItemUI itemUI, Vector2Int pos)
@@ -148,6 +154,24 @@ public class CContainer : MonoBehaviour
         }
     }
 
+    public static void SubTestLootItem(CItemUI itemUI, GameObject fieldBox = null)
+    {
+        CContainer sub = _containers["container_sub"];
+
+        if (!sub.TryAddItem(itemUI))
+        {
+            CPrint.Warn("No item slot available");
+            itemUI.DestroyItem();
+            return;
+        }
+
+        if (fieldBox != null)
+        {
+            Destroy(fieldBox);
+        }
+    }
+
+
     // 다른 컨테이너로 이동 시 처리
     public bool TryTransferItem(CItemUI itemUI, Vector2Int pos, out CItemUI swapItem)
     {
@@ -196,7 +220,7 @@ public class CContainer : MonoBehaviour
         return true;
     }
     // 기존 위치 지우기
-    private void ClearItem(CItemUI itemUI, bool isSwap = false)
+    public void ClearItem(CItemUI itemUI, bool isSwap = false)
     {
         Vector2Int pos = itemUI.ItemPos;
 

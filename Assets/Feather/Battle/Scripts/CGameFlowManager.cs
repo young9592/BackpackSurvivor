@@ -35,7 +35,11 @@ public class CGameFlowManager : MonoBehaviour
 
     [Header("Character Data")]
     [SerializeField] private List<CPlayerDataSO> _characters;
+
+    [Header("Test Item")]
+    [SerializeField] private List<CItemDataSO> _testItems;
     #endregion
+
 
     #region Field
     private string _selectedCharacterId = "";
@@ -128,6 +132,7 @@ public class CGameFlowManager : MonoBehaviour
         {
             _gameState = EGameState.GameOver;
             _battleUIManager.ToggleGameOverPanel(true);
+            Time.timeScale = 0f;
 
         }
     }
@@ -138,8 +143,9 @@ public class CGameFlowManager : MonoBehaviour
             return;
         }
 
-        _nextSpawnTime = Time.time + 30f;
+        _nextSpawnTime = Time.time + 60f;
 
+        
         for (int i = 0; i < 30; i++)
         {
             Vector3 spawnPos = _player.transform.position + new Vector3(Random.Range(-20f, 20f), 0, Random.Range(-20f, 20f));
@@ -163,6 +169,31 @@ public class CGameFlowManager : MonoBehaviour
                 i = i - 1;
             }
         }
+        
+        for (int i = 0; i < 1; i++)
+        {
+            Vector3 spawnPos = _player.transform.position + new Vector3(Random.Range(-20f, 20f), 0, Random.Range(-20f, 20f));
+            bool spawnComplited = _monsterFactory.SpawnMonster(EEntityId.GoblinBerserker, spawnPos);
+            
+            // 재소환 시도
+            if (!spawnComplited)
+            {
+                i = i - 1;
+            }
+        }
+        
+        for (int i = 0; i < 1; i++)
+        {
+            Vector3 spawnPos = _player.transform.position + new Vector3(Random.Range(-20f, 20f), 0, Random.Range(-20f, 20f));
+            bool spawnComplited = _monsterFactory.SpawnMonster(EEntityId.GoblinKing, spawnPos);
+            
+            // 재소환 시도
+            if (!spawnComplited)
+            {
+                i = i - 1;
+            }
+        }
+        
     }
 
     private void CheckSaveData()
@@ -219,6 +250,12 @@ public class CGameFlowManager : MonoBehaviour
                 {
                     CItemUI itemUI = CItemFactory.Instance.CreateItem(_characters[i].InitItem[j]);
                     CContainer.LootingItem(itemUI);
+                }
+
+                for (int k = 0; k < _testItems.Count; k++)
+                {
+                    CItemUI itemUI = CItemFactory.Instance.CreateItem(_testItems[k]);
+                    CContainer.SubTestLootItem(itemUI);
                 }
                 break;
             }
