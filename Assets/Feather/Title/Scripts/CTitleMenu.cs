@@ -60,7 +60,22 @@ public class CTitleMenu : MonoBehaviour
 
     private void Update()
     {
+        CheckConnect();
         MouseMove();
+    }
+
+    private void CheckConnect()
+    {
+        if (_optionPanel != null)
+        {
+            return;
+        }
+
+        COptionManager.Instance.ReconnectOptionPanel(ref _optionPanel);
+        _startBtn.onClick.AddListener(() => GameStart());
+        _optionBtn.onClick.AddListener(() => GameOption());
+        _creditBtn.onClick.AddListener(() => GameCredit());
+        _exitBtn.onClick.AddListener(() => GameExit());
     }
 
     // 타이틀 카메라 조작

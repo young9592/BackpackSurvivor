@@ -146,6 +146,8 @@ public class CItemUI : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler
 
     public void DestroyItem()
     {
+        CContainer container = CContainer.Containers[Item.ContainerId];
+        container.ClearItem(_handleItem);
         _handleItem = null;
         _battleUI.ToggleItemDestroyPanel(false);
         Destroy(gameObject);

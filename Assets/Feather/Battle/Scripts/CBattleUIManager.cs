@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
@@ -68,8 +69,12 @@ public class CBattleUIManager : MonoBehaviour
 
     #region Field
     private CMonster _currentHitMonster;
-    private float _remainTime = 0f;
-    private float _remainDelay = 10f;
+    private float _nextTime = 0f;
+    private float _healthDelay = 5f;
+    private int _prevHealth = 0;
+    private float _nextFill = 0;
+    private Coroutine _healthFadeCoroutine;
+    private Coroutine _healthAnimationCoroutine;
 
     private RectTransform _toolTipRectTr;
 
@@ -82,11 +87,14 @@ public class CBattleUIManager : MonoBehaviour
     private CItemUI _targetDestroyItem = null;
 
     private bool _isReady = false;
+
+    private static CBattleUIManager _instance;
     #endregion
 
     #region Property
     public bool IsReady => _isReady;
     public bool GetDestroyPopupState => _itemDestroyPanel.activeSelf;
+    public static CBattleUIManager Instance => _instance;
     #endregion
 
     #region Event
@@ -95,6 +103,14 @@ public class CBattleUIManager : MonoBehaviour
 
     private void Awake()
     {
+        if (_instance != null && _instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        _instance = this;
+
         if (
             _inputManager == null ||
             _uiCamera == null ||
@@ -197,6 +213,31 @@ public class CBattleUIManager : MonoBehaviour
         _charSlot01.OnHoverMove -= HoverMoveCharacterSlot;
         _charSlot02.OnHoverMove -= HoverMoveCharacterSlot;
         _charSlot03.OnHoverMove -= HoverMoveCharacterSlot;
+
+        if (_instance == this)
+        {
+            _instance = null;
+        }
+    }
+
+    public void Update()
+    {
+        if (!_enemyHealthPanel.activeSelf)
+        {
+            return;
+        }
+
+        if (_nextTime > Time.time)
+        {
+            return;
+        }
+
+        if (_healthFadeCoroutine != null)
+        {
+            return;
+        }
+
+        _healthFadeCoroutine = StartCoroutine(CoFadeEnemyHealthPanel(0));
     }
 
     public void Initialize(CPlayer player)
@@ -212,13 +253,148 @@ public class CBattleUIManager : MonoBehaviour
 
     public void ChangePlayerHealth(CPlayer player)
     {
-        _playerHealthFill.fillAmount = Mathf.Clamp01( (float)player.CurrentHealth / (float)player.MaxHealth);
+        _playerHealthFill.fillAmount = Mathf.Clamp01((float)player.CurrentHealth / (float)player.MaxHealth);
     }
-
-    //TODO: Enemy Health Change
     public void ChangeEnemyHealth(CMonster monster)
     {
+        // 일반 몬스터 제외
+        if (monster.MonsterTier == EMonsterTier.Normal)
+        {
+            return;
+        }
 
+        _nextTime = Time.time + _healthDelay;
+
+        if (!_enemyHealthPanel.activeSelf && _healthFadeCoroutine == null)
+        {
+            _healthFadeCoroutine = StartCoroutine(CoFadeEnemyHealthPanel(1));
+        }
+
+
+        switch (monster.MonsterTier)
+        {
+            case EMonsterTier.Elite:
+                _enemyRank.sprite = _enemyRankSprites[0];
+                break;
+            case EMonsterTier.Boss:
+                _enemyRank.sprite = _enemyRankSprites[1];
+                break;
+        }
+
+        if (_currentHitMonster == monster)
+        {
+            // 체력변환 애니메이션
+            if (_healthAnimationCoroutine != null)
+            {
+                _nextFill = Mathf.Clamp01((float)monster.CurrentHealth / (float)monster.MaxHealth);
+                return;
+            }
+
+            _healthAnimationCoroutine = StartCoroutine(CoHealthAnimation(monster.CurrentHealth));
+
+        }
+        else
+        {
+            _prevHealth = monster.CurrentHealth;
+            _enemyHealthFill.fillAmount = Mathf.Clamp01((float)monster.CurrentHealth / (float)monster.MaxHealth);
+            _enemyHealthLost.gameObject.SetActive(false);
+            _enemyHealthRecover.gameObject.SetActive(false);
+
+            if (_healthAnimationCoroutine != null)
+            {
+                StopCoroutine(_healthAnimationCoroutine);
+                _healthAnimationCoroutine = null;
+            }
+
+            _currentHitMonster = monster;
+        }
+
+
+    }
+
+    private IEnumerator CoHealthAnimation(int nextHealth)
+    {
+
+        float delay = 2f;
+        float nextTime = Time.time + delay;
+        float prevFill = Mathf.Clamp01((float)_prevHealth / (float)_currentHitMonster.MaxHealth);
+        _nextFill = Mathf.Clamp01((float)nextHealth / (float)_currentHitMonster.MaxHealth);
+
+        if (nextHealth < _prevHealth)
+        {
+            _enemyHealthLost.gameObject.SetActive(true);
+            _enemyHealthRecover.gameObject.SetActive(false);
+
+            while (nextTime > Time.time)
+            {
+                float t = 1f - Mathf.Clamp01((nextTime - Time.time) / delay);
+
+                _enemyHealthLost.fillAmount = Mathf.Lerp(prevFill, _nextFill, t);
+                _enemyHealthFill.fillAmount = _nextFill;
+
+                yield return null;
+            }
+
+            _enemyHealthLost.fillAmount = _nextFill;
+        }
+        else if(nextHealth > _prevHealth)
+        {
+            _enemyHealthLost.gameObject.SetActive(false);
+            _enemyHealthRecover.gameObject.SetActive(true);
+
+            while (nextTime > Time.time)
+            {
+                float t = 1f - Mathf.Clamp01((nextTime - Time.time) / delay);
+
+                _enemyHealthFill.fillAmount = Mathf.Lerp(prevFill, _nextFill, t);
+                _enemyHealthRecover.fillAmount = _nextFill;
+
+                yield return null;
+            }
+
+            _enemyHealthFill.fillAmount = _nextFill;
+        }
+
+        _prevHealth = _currentHitMonster.CurrentHealth;
+        _healthAnimationCoroutine = null;
+    }
+
+    private IEnumerator CoFadeEnemyHealthPanel(float desireAlpha)
+    {
+        if (_healthFadeCoroutine != null)
+        {
+            yield break;
+        }
+        
+        CanvasGroup canvasGroup = _enemyHealthPanel.GetComponent<CanvasGroup>();
+
+        if (desireAlpha == 1)
+        {
+            canvasGroup.alpha = 0;
+            _enemyHealthPanel.SetActive(true);
+        }
+
+
+        float delay = 2f;
+        float nextTime = Time.time + delay;
+        float startAlpha = canvasGroup.alpha;
+
+        while (nextTime > Time.time)
+        {
+            float t = 1f - Mathf.Clamp01((nextTime - Time.time) / delay);
+
+            canvasGroup.alpha = Mathf.Lerp(startAlpha, desireAlpha, t);
+            yield return null;
+        }
+
+        canvasGroup.alpha = desireAlpha;
+
+        if (desireAlpha == 0)
+        {
+            _enemyHealthPanel.SetActive(false);
+        }
+
+        _healthFadeCoroutine = null;
     }
 
     #region Item Destroy
@@ -230,7 +406,7 @@ public class CBattleUIManager : MonoBehaviour
     public void ToggleItemDestroyPanel(bool toggle)
     {
         _itemDestroyPanel.SetActive(toggle);
-        
+
         if (_targetDestroyItem != null)
         {
             if (toggle)
@@ -250,7 +426,6 @@ public class CBattleUIManager : MonoBehaviour
     }
     #endregion
 
-
     #region GameOver
     public void ToggleGameOverPanel(bool toggle)
     {
@@ -269,7 +444,7 @@ public class CBattleUIManager : MonoBehaviour
             CPrint.Error($"Character Count Error.");
             return;
         }
-        
+
         _selectMenu.SetActive(true);
         _charSlot01.Initialize(characters[0]);
         _charSlot02.Initialize(characters[1]);
@@ -286,11 +461,11 @@ public class CBattleUIManager : MonoBehaviour
         _charSlot01.OnHoverExit += HoverExitCharacterSlot;
         _charSlot02.OnHoverExit += HoverExitCharacterSlot;
         _charSlot03.OnHoverExit += HoverExitCharacterSlot;
-        
+
         _charSlot01.OnHoverMove += HoverMoveCharacterSlot;
         _charSlot02.OnHoverMove += HoverMoveCharacterSlot;
         _charSlot03.OnHoverMove += HoverMoveCharacterSlot;
-        
+
     }
 
     // 캐릭터 선택 시 데이터 FlowManager에 넘겨주기

@@ -14,8 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _id: item_potion_01
   _name: Potion
-  _baseDamage: 1
+  _baseDamage: 3
   _baseDelay: 1
-  _itemSprite: {fileID: 21300000, guid: 73c46801492c4b84696b158279a53088, type: 3}
+  _baseProjectileCount: 1
+  _baseProjectileSpeed: 7
+  _itemSprite: {fileID: 21300000, guid: 3937548a5e32dbc48bb4222f7b1c2621, type: 3}
   _gridSize: {x: 1, y: 1}
-  _fireStrategy: {fileID: 0}
+  _fireStrategy: {fileID: 11400000, guid: bba90ab207d58bf4dac1006124f1b749, type: 2}
+  _damageMultiplier: 1.8
+  _delayMultiplier: 0.8
+  _projectileCountMultiplier: 2
+  _projectileSpeedMultiplier: 1.2

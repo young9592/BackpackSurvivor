@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67f92100ec8b16741bb819bfee495509, type: 3}
+  m_Name: CBusterStrategySO_Bow_Normal
+  m_EditorClassIdentifier: 
+  _effectId: 7
+  _targetSelection: 0
+  _type: 1
+  _movement: 0
+  _collision: 1
+  _bursterDelay: 0.05

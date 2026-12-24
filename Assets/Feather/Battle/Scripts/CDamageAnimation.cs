@@ -55,7 +55,5 @@ public class CDamageAnimation : MonoBehaviour
         color.a = Mathf.Clamp01(alpha);
 
         _textMeshPro.color = color;
-
-
     }
 }

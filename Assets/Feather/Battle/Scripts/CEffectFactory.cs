@@ -6,14 +6,15 @@ public enum EEffectId
     None,
     Projectile_Magic,
     Projectile_Magic_Hit,
-    PRojectile_Fire,
-    PRojectile_Fire_Hit,
+    Projectile_Fire,
+    Projectile_Fire_Hit,
     Projectile_Ice,
     Projectile_Ice_Hit,
     Projectile_Light,
     Projectile_Light_Hit,
     Slash_Normal,
-
+    Throw_Poison,
+    Fog_Poison,
 }
 
 [System.Serializable]
@@ -93,9 +94,18 @@ public class CEffectFactory : MonoBehaviour
             return;
         }
 
+
         if (spawnEffect.TryGetComponent(out CEffect effect))
         {
             effect.Initialize(fireContext, targetTr, effectContext, offsetPos, offsetAngle);
+        }
+
+
+
+        foreach (var trail in spawnEffect.GetComponentsInChildren<TrailRenderer>(true))
+        {
+            trail.Clear();
+            trail.emitting = true;
         }
 
         spawnEffect.SetActive(true);

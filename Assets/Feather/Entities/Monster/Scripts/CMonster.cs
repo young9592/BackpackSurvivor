@@ -50,29 +50,60 @@ public class CMonster : CEntity
             return;
         }
 
-        if (other.gameObject.layer != LayerMask.NameToLayer("Monster"))
+        if (other.gameObject.layer == LayerMask.NameToLayer("Monster"))
         {
-            return;
-        }
+            if (!other.TryGetComponent(out CMonster otherMonster))
+            {
+                return;
+            }
 
-        if (!other.TryGetComponent(out CMonster orherMonster))
+            Vector3 dist = transform.position - other.gameObject.transform.position;
+            dist.y = 0f;
+
+            if (dist.sqrMagnitude < 0.0001f)
+            {
+                return;
+            }
+
+
+            float weight = 1f;
+
+            if (MonsterTier > otherMonster.MonsterTier)
+            {
+                int tier = (int)(MonsterTier - otherMonster.MonsterTier);
+
+                weight /= Mathf.Pow(3f, tier);
+            }
+
+            float range = _pushRange + otherMonster.PushRange;
+            float overlap = Mathf.Max(0f,  range - dist.magnitude);
+            float ratio = Mathf.Clamp01(overlap / range);
+
+            float force =  _pushPower * Mathf.Lerp(0.5f, 1f, ratio) * weight;
+
+            transform.position += dist.normalized * force * Time.fixedDeltaTime;
+
+        }
+        else if (other.gameObject.layer == LayerMask.NameToLayer("Player") )
         {
-            return;
+            if (!other.TryGetComponent(out CPlayer player))
+            {
+                return;
+            }
+
+            Vector3 dist = transform.position - other.gameObject.transform.position;
+            dist.y = 0f;
+
+            if (dist.sqrMagnitude < 0.0001f)
+            {
+                return;
+            }
+
+            float overlap = Mathf.Max(0f, _pushRange + player.PushRange);
+            float force = overlap * _pushPower;
+
+            transform.position += dist.normalized * force * Time.fixedDeltaTime;
         }
-
-
-        Vector3 dist = transform.position - other.gameObject.transform.position;
-        dist.y = 0f;
-
-        if (dist.sqrMagnitude < 0.0001f)
-        {
-            return;
-        }
-
-        float overlap = Mathf.Max(0f, _pushRange + orherMonster.PushRange);
-        float force = overlap * _pushPower;
-
-        transform.position += dist.normalized * force * Time.fixedDeltaTime;
     }
 
 
@@ -171,6 +202,7 @@ public class CMonster : CEntity
         int totalDamage = Mathf.Max(1, damage - _currentDefense);
 
         CDamagePopupManager.Instance.ShowDamage(gameObject.transform.position, totalDamage);
+        CBattleUIManager.Instance.ChangeEnemyHealth(this);
 
         _currentHealth -= totalDamage;
 
@@ -179,6 +211,12 @@ public class CMonster : CEntity
         Vector3 dir = transform.position - hitEffectPos;
 
         transform.position += dir.normalized * 0.2f;
+
+        Vector3 pos = transform.position;
+
+        pos.y = 0f;
+
+        transform.position = pos;
 
         _entityVisual.HitEffect();
 

@@ -226,4 +226,10 @@ public class COptionManager : MonoBehaviour
 
         InitializeData();
     }
+
+    public void ReconnectOptionPanel(ref GameObject obj)
+    {
+        obj = _totalPanel;
+        CPrint.Ready(obj);
+    }
 }
