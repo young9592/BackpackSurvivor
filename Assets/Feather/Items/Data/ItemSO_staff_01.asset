@@ -20,7 +20,7 @@ MonoBehaviour:
   _baseProjectileSpeed: 5
   _itemSprite: {fileID: 21300000, guid: b14823caf3a8d5f4dac371453aacdccc, type: 3}
   _gridSize: {x: 1, y: 2}
-  _fireStrategy: {fileID: 11400000, guid: d756995d86cc00344a3e5bbf96d32023, type: 2}
+  _fireStrategy: {fileID: 11400000, guid: c1042d6b16c1d4a49a2b9dfb2b3b0afc, type: 2}
   _damageMultiplier: 1.8
   _delayMultiplier: 0.8
   _projectileCountMultiplier: 2

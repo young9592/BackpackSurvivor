@@ -105,10 +105,20 @@ public class CPlayer : CEntity
             _spum.PlayAnimation(nextState, 0);
         }
     }
+    public void Heal(int heal)
+    {
+        _currentHealth += heal;
+        CDamagePopupManager.Instance.ShowHeal(gameObject.transform.position, heal);
 
+        _currentHealth = Mathf.Min(MaxHealth, _currentHealth);
+        OnChangedHealth?.Invoke(this);
+    }
     public void TakeDamage(int damage)
     {
-        _currentHealth -= Mathf.Max(1, damage - _currentDefense);
+        int totalDamage = Mathf.Max(1, damage - _currentDefense);
+        CDamagePopupManager.Instance.ShowDamage(gameObject.transform.position, totalDamage);
+
+        _currentHealth -= totalDamage;
         _currentHealth = Mathf.Max(0, _currentHealth);
 
         _entityVisual.HitEffect();

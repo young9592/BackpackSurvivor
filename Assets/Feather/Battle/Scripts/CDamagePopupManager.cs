@@ -5,7 +5,8 @@ public class CDamagePopupManager : MonoBehaviour
 {
     #region Inspector
     [Header("Object Pool")]
-    [SerializeField] private CObjectPool _pool;
+    [SerializeField] private CObjectPool _damagePool;
+    [SerializeField] private CObjectPool _healPool;
     #endregion
 
     #region Field
@@ -20,7 +21,7 @@ public class CDamagePopupManager : MonoBehaviour
 
     private void Awake()
     {
-        if (_pool == null)
+        if (_damagePool == null)
         {
             CPrint.NullMessage(this);
             enabled = false;
@@ -51,7 +52,7 @@ public class CDamagePopupManager : MonoBehaviour
 
     public void ShowDamage(Vector3 pos, int damage)
     {
-        GameObject damagePrefab = _pool.SpawnUIObject(pos);
+        GameObject damagePrefab = _damagePool.SpawnUIObject(pos);
 
         if (damagePrefab == null)
         {
@@ -62,8 +63,22 @@ public class CDamagePopupManager : MonoBehaviour
 
         textMesh.text = _damages[damage];
 
-
-
         damagePrefab.SetActive(true);
+    }
+
+    public void ShowHeal(Vector3 pos, int damage)
+    {
+        GameObject healPrefab = _healPool.SpawnUIObject(pos);
+
+        if (healPrefab == null)
+        {
+            return;
+        }
+
+        TextMeshPro textMesh = healPrefab.GetComponent<TextMeshPro>();
+
+        textMesh.text = _damages[damage];
+
+        healPrefab.SetActive(true);
     }
 }

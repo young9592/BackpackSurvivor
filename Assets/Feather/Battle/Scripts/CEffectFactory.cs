@@ -15,6 +15,7 @@ public enum EEffectId
     Slash_Normal,
     Throw_Poison,
     Fog_Poison,
+    Regeneration_Health,
 }
 
 [System.Serializable]
@@ -111,7 +112,7 @@ public class CEffectFactory : MonoBehaviour
         spawnEffect.SetActive(true);
     }
 
-    public void CreateHitEffect(EEffectId id, Vector3 hitPos)
+    public void CreateInstanceEffect(EEffectId id, Vector3 spawnPos, Transform parent = null)
     {
         if (!_objectPools.TryGetValue(id, out CObjectPool pool))
         {
@@ -119,7 +120,7 @@ public class CEffectFactory : MonoBehaviour
             return;
         }
 
-        GameObject spawnEffect = pool.SpawnObject(hitPos, default);
+        GameObject spawnEffect = (parent == null ?  pool.SpawnObject(spawnPos, default) : pool.SpawnTargetObject(parent));
 
         if (spawnEffect == null)
         {

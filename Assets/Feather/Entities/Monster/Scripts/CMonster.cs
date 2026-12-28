@@ -191,7 +191,14 @@ public class CMonster : CEntity
             _spum.PlayAnimation(nextState, 0);
         }
     }
+    public void Heal(int heal)
+    {
+        _currentHealth += heal;
 
+        _currentHealth = Mathf.Min(MaxHealth, _currentHealth);
+        CDamagePopupManager.Instance.ShowHeal(gameObject.transform.position, heal);
+        CBattleUIManager.Instance.ChangeEnemyHealth(this);
+    }
     public void TakeDamage(Vector3 hitEffectPos, int damage)
     {
         if (_isDead)
