@@ -1,3 +1,5 @@
+using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class CRangerAI : CMonsterAI
@@ -62,15 +64,22 @@ public class CRangerAI : CMonsterAI
                     {
                         if (_monster.MonsterAI == EMonsterAI.Ranger)
                         {
-                            FireContext fireContext = new(transform, _monster.CurrentDamage, _monster.MonsterDataSO.ProjectileCount, _monster.MonsterDataSO.ProjectileSpeed);
-                            _monster.MonsterDataSO.FireStrategy.Fire(fireContext);
-                            _nextTime = Time.time + _monster.MonsterDataSO.RangeDelay;
+                            Fire().Forget();
                         }
                     }
                 }
                 break;
             default:
                 break;
+        }
+    }
+
+    public async UniTask Fire()
+    {
+        FireContext fireContext = new(EEffectOwner.Monster, transform, _monster.CurrentDamage, _monster.MonsterDataSO.ProjectileCount, _monster.MonsterDataSO.ProjectileSpeed);
+        if( await _monster.MonsterDataSO.FireStrategy.Fire(fireContext))
+        {
+            _nextTime = Time.time + _monster.MonsterDataSO.RangeDelay;
         }
     }
 }

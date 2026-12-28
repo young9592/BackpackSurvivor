@@ -25,7 +25,7 @@ public class CSingleFireStrategySO : CFireStrategySO
     #endregion
 
 
-    public override async UniTask Fire(FireContext fireContext)
+    public override async UniTask<bool> Fire(FireContext fireContext)
     {
         _effectContext = new EffectContext(_type, _movement, _collision);
 
@@ -33,7 +33,7 @@ public class CSingleFireStrategySO : CFireStrategySO
 
         if (targetTr == null)
         {
-            return;
+            return false;
         }
 
         Vector3 dir = (targetTr.position - fireContext.ownerTr.position).normalized;
@@ -50,5 +50,6 @@ public class CSingleFireStrategySO : CFireStrategySO
         }
 
         await UniTask.NextFrame();
+        return true;
     }
 }

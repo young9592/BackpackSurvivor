@@ -58,6 +58,7 @@ public class CEffect : MonoBehaviour
 
     private string _targetLayerName;
     private Vector3 _targetPos;
+    // 피격된 개체인가?
     private HashSet<GameObject> _hitList = new();
     private float _nextTime = 0f;
     private float _delay = 1f;
@@ -127,7 +128,7 @@ public class CEffect : MonoBehaviour
         }
 
         // TODO: 꼭 수정
-        if (_fireContext.ownerTr.gameObject.layer == LayerMask.NameToLayer("Monster"))
+        if (_fireContext.owner == EEffectOwner.Monster)
         {
             _targetLayerName = "Player";
         }
@@ -188,7 +189,7 @@ public class CEffect : MonoBehaviour
         }
 
         if (other != null && other.gameObject.layer == LayerMask.NameToLayer(_targetLayerName))
-        {
+        {   
             OnEffect(other.gameObject);
         }
     }
@@ -241,7 +242,7 @@ public class CEffect : MonoBehaviour
         switch (_effectContext.collision)
         {
             case EProjectileCollision.ArriveExplosive:
-                FireContext fireContext = new(transform, _fireContext.damage, 1, 0);
+                FireContext fireContext = new(_fireContext.owner, transform, _fireContext.damage, 1, 0);
                 EffectContext effectContext = new(EEffectType.Tile, EProjectileMovement.Straight, EProjectileCollision.Piercing);
 
                 CEffectFactory.Instance.CreateEffect(_explosiveAreaEffectId, fireContext, null, effectContext);
@@ -306,7 +307,7 @@ public class CEffect : MonoBehaviour
             case EEffectId.Projectile_Fire_Hit:
             case EEffectId.Projectile_Ice_Hit:
             case EEffectId.Projectile_Light_Hit:
-                CEffectFactory.Instance.CreateHitEffect(_hitEffectId, hitPos);
+                CEffectFactory.Instance.CreateInstanceEffect(_hitEffectId, hitPos);
                 break;
             default:
                 break;

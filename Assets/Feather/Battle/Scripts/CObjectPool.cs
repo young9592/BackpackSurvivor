@@ -255,6 +255,7 @@ public class CObjectPool : MonoBehaviour
         }
 
         spawnObject.transform.SetParent(spawnOwner);
+        spawnObject.transform.position = spawnOwner.position;
 
         _aliveObjects.Add(spawnObject);
 
@@ -282,16 +283,6 @@ public class CObjectPool : MonoBehaviour
         }
 
         spawnObject.transform.SetParent(_spawnRoot);
-
-        /*
-        Vector3 screenPos = Camera.main.WorldToScreenPoint(spawnPos);
-
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(drawCanvas.GetComponent<RectTransform>(), screenPos, drawCanvas.worldCamera, out Vector2 localPoint);
-
-        RectTransform rectTr =  spawnObject.GetComponent<RectTransform>();
-        
-        rectTr.localPosition = localPoint;
-        */
 
         spawnObject.transform.position = spawnPos + _offset;
 
