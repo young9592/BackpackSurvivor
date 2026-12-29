@@ -72,7 +72,7 @@ public class CItem
         _containerId = "None";
     }
     // 쿨타임이 돌았을 때 아이템 사용하기
-    public async Task TryUseItem(Transform ownerTr)
+    public void TryUseItem(Transform ownerTr)
     {
         if (_containerId != "container_main")
         {
@@ -89,13 +89,10 @@ public class CItem
             return;
         }
 
+        _nextTime = Time.time + _currentDelay;
 
         FireContext fireContext = new(EEffectOwner.Player, ownerTr, _currentDamage, _currentProjectileCount, _currentProjectileSpeed);
 
-        if (await _itemDataSO.FireStrategy.Fire(fireContext))
-        {
-            _nextTime = Time.time + _currentDelay;
-        }
-
+        _itemDataSO.FireStrategy.Fire(fireContext);
     }
 }

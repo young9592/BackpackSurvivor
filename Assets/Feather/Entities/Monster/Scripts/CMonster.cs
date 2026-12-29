@@ -15,11 +15,10 @@ public class CMonster : CEntity
     #endregion
 
     #region Property
-    public new int MaxHealth => Mathf.CeilToInt(_entityDataSO.MaxHealth * _multiplier);
+    public new int MaxHealth => Mathf.CeilToInt(_entityDataSO.MaxHealth * (1 + _multiplier * 0.1f));
     public CMonsterDataSO MonsterDataSO => _entityDataSO as CMonsterDataSO;
     public EMonsterTier MonsterTier => MonsterDataSO.MonsterTier;
     public EMonsterAI MonsterAI => MonsterDataSO.MonsterAI;
-    public float MonsterRangeDist => MonsterDataSO.RangeDist;
     public float PushRange => _pushRange;
     #endregion
 
@@ -34,6 +33,18 @@ public class CMonster : CEntity
                 break;
             case EMonsterAI.Ranger:
                 gameObject.AddComponent<CRangerAI>();
+                break;
+            case EMonsterAI.Mage:
+                gameObject.AddComponent<CMageAI>();
+                break;
+            case EMonsterAI.Warrior:
+                gameObject.AddComponent<CWarriorAI>();
+                break;
+            case EMonsterAI.Berserker:
+                gameObject.AddComponent<CBerserkerAI>();
+                break;
+            case EMonsterAI.King:
+                gameObject.AddComponent<CKingAI>();
                 break;
             default:
                 break;
@@ -76,15 +87,15 @@ public class CMonster : CEntity
             }
 
             float range = _pushRange + otherMonster.PushRange;
-            float overlap = Mathf.Max(0f,  range - dist.magnitude);
+            float overlap = Mathf.Max(0f, range - dist.magnitude);
             float ratio = Mathf.Clamp01(overlap / range);
 
-            float force =  _pushPower * Mathf.Lerp(0.5f, 1f, ratio) * weight;
+            float force = _pushPower * Mathf.Lerp(0.5f, 1f, ratio) * weight;
 
             transform.position += dist.normalized * force * Time.fixedDeltaTime;
 
         }
-        else if (other.gameObject.layer == LayerMask.NameToLayer("Player") )
+        else if (other.gameObject.layer == LayerMask.NameToLayer("Player"))
         {
             if (!other.TryGetComponent(out CPlayer player))
             {
@@ -112,7 +123,7 @@ public class CMonster : CEntity
         _multiplier = multiplier;
 
         _currentHealth = MaxHealth;
-        _currentDamage = BaseDamage;
+        _currentDamage = Mathf.CeilToInt(BaseDamage * (1 + multiplier * 0.1f));
         _currentDefense = BaseDefense;
         _currentMoveSpeed = BaseMoveSpeed;
         _isDead = false;

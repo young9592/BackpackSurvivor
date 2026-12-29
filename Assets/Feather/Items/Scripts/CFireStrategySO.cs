@@ -10,7 +10,7 @@ public enum EEffectOwner
 [CreateAssetMenu(fileName = "CFireStratagySO_", menuName = "Data/FireStratagy")]
 public abstract class CFireStrategySO : ScriptableObject
 {
-    public abstract UniTask<bool> Fire(FireContext fireContext);
+    public abstract UniTask Fire(FireContext fireContext);
 }
 
 public struct FireContext

@@ -27,7 +27,7 @@ public class CBusterStrategySO : CFireStrategySO
     #endregion
 
 
-    public override async UniTask<bool> Fire(FireContext fireContext)
+    public override async UniTask Fire(FireContext fireContext)
     {
         _effectContext = new EffectContext(_type, _movement, _collision);
 
@@ -41,6 +41,5 @@ public class CBusterStrategySO : CFireStrategySO
         }
 
         await UniTask.NextFrame();
-        return true;
     }
 }

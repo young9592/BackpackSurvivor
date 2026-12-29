@@ -30,11 +30,24 @@ public class CMonsterFactory : MonoBehaviour
 
     #region Field
     private Dictionary<EEntityId, CObjectPool> _objectPools = new();
-    private int _currentRound = 1;
+    private int _multiplier = 1;
+    private static CMonsterFactory _instance;
+    #endregion
+
+    #region Property
+    public static CMonsterFactory Instance => _instance;
     #endregion
 
     private void Awake()
     {
+        if (_instance != null && _instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        _instance = this;   
+
         if (_entries == null || _entries.Count == 0)
         {
             CPrint.NullMessage(this);
@@ -57,6 +70,14 @@ public class CMonsterFactory : MonoBehaviour
                 enabled = false;
                 return;
             }
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (_instance == this)
+        {
+            _instance = null;
         }
     }
 
@@ -87,16 +108,15 @@ public class CMonsterFactory : MonoBehaviour
         }
 
         CMonster monster = spawnMonster.GetComponent<CMonster>();
-        //TODO: 라운드별 데이터 전달 필요
-        monster.Initialize(_currentRound);
+        monster.Initialize(_multiplier);
         spawnMonster.SetActive(true);
 
         return true;
     }
 
-    public void SetRound(int currentRound)
+    public void SetMonsterStatus(int minutes)
     {
-        _currentRound = currentRound;
+        _multiplier = minutes;
     }
 
 }

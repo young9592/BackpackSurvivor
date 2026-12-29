@@ -34,6 +34,7 @@ public class CMonsterManager : MonoBehaviour
     public CPlayer Player => _player;
     public Transform PlayerTr => _playerTr;
     public IReadOnlyList<MonsterEntry> Monsters => _monsters;
+    public int SpawnCount => _monsters.Count;
     public bool IsReady => _isReady;
     public static CMonsterManager Instance => _instance;
     #endregion
