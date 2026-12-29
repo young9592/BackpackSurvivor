@@ -12,24 +12,20 @@ public class CHealStrategySO : CFireStrategySO
     [SerializeField] private float _regenerationHealth = 0.3f;
     #endregion
 
-    #region Field
-    private EffectContext _effectContext;
-    #endregion
 
-
-    public override async UniTask<bool> Fire(FireContext fireContext)
+    public override async UniTask Fire(FireContext fireContext)
     {
         switch (fireContext.owner)
         {
             case EEffectOwner.Player:
                 if (!fireContext.ownerTr.TryGetComponent(out CPlayer player))
                 {
-                    return false;
+                    return;
                 }
 
                 if (Mathf.Clamp01((float)player.CurrentHealth / (float)player.MaxHealth) > _regenerationHealth)
                 {
-                    return false;
+                    return;
                 }
 
                 player.Heal(fireContext.damage);
@@ -39,12 +35,12 @@ public class CHealStrategySO : CFireStrategySO
 
                 if (!fireContext.ownerTr.TryGetComponent(out CMonster monster))
                 {
-                    return false;
+                    return;
                 }
 
                 if (Mathf.Clamp01((float)monster.CurrentHealth / (float)monster.MaxHealth) > _regenerationHealth)
                 {
-                    return false;
+                    return;
                 }
 
                 monster.Heal(fireContext.damage);
@@ -55,6 +51,5 @@ public class CHealStrategySO : CFireStrategySO
         }
 
         await UniTask.NextFrame();
-        return true;
     }
 }

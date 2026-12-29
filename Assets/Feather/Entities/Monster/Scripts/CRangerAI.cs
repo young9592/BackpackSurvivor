@@ -1,11 +1,10 @@
-using System.Threading.Tasks;
-using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class CRangerAI : CMonsterAI
 {
     #region Field
-    private float _nextTime = 0f;
+    private float _skillCoolTime = 0f;
+    private bool _isFiring = false;
     #endregion
 
     public override void ChangeState()
@@ -23,13 +22,13 @@ public class CRangerAI : CMonsterAI
 
         float targetDist = (_playerTr.position - transform.position).sqrMagnitude;
 
-        if (targetDist > _monster.MonsterRangeDist)
+        if (targetDist > _monster.MonsterDataSO.Skills[0].rangeDist)
         {
             _monsterState = EMonsterState.Chase;
             return;
         }
 
-        if (_nextTime > Time.time)
+        if (_skillCoolTime > Time.time)
         {
             _monsterState = EMonsterState.Idle;
         }
@@ -58,15 +57,19 @@ public class CRangerAI : CMonsterAI
                 _monster.Move(dir);
                 break;
             case EMonsterState.Attack:
-                if (_nextTime <= Time.time)
+                if (_isFiring)
                 {
-                    if (_monster.Attack(_playerTr))
-                    {
-                        if (_monster.MonsterAI == EMonsterAI.Ranger)
-                        {
-                            Fire().Forget();
-                        }
-                    }
+                    return;
+                }
+
+                if (_skillCoolTime > Time.time)
+                {
+                    return;
+                }
+
+                if (_monster.Attack(_playerTr))
+                {
+                    ShotArrow();
                 }
                 break;
             default:
@@ -74,12 +77,13 @@ public class CRangerAI : CMonsterAI
         }
     }
 
-    public async UniTask Fire()
+    public void ShotArrow()
     {
-        FireContext fireContext = new(EEffectOwner.Monster, transform, _monster.CurrentDamage, _monster.MonsterDataSO.ProjectileCount, _monster.MonsterDataSO.ProjectileSpeed);
-        if( await _monster.MonsterDataSO.FireStrategy.Fire(fireContext))
-        {
-            _nextTime = Time.time + _monster.MonsterDataSO.RangeDelay;
-        }
+        CSkillData skill = _monster.MonsterDataSO.Skills[0];
+
+        _skillCoolTime = Time.time + skill.rangeDist;
+
+        FireContext fireContext = new(EEffectOwner.Monster, transform, _monster.CurrentDamage, skill.projectileCount, skill.projectileSpeed);
+        skill.fireStrategySO.Fire(fireContext);
     }
 }

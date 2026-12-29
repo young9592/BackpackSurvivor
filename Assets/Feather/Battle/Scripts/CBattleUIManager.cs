@@ -65,6 +65,10 @@ public class CBattleUIManager : MonoBehaviour
     [Header("Player Health UI")]
     [SerializeField] private GameObject _playerHealthPanel;
     [SerializeField] private Image _playerHealthFill;
+
+    [Header("Time Panel")]
+    [SerializeField] private GameObject _timePanel;
+    [SerializeField] private TextMeshProUGUI _timeText;
     #endregion
 
     #region Field
@@ -75,6 +79,7 @@ public class CBattleUIManager : MonoBehaviour
     private float _nextFill = 0;
     private Coroutine _healthFadeCoroutine;
     private Coroutine _healthAnimationCoroutine;
+    private float _time;
 
     private RectTransform _toolTipRectTr;
 
@@ -142,7 +147,9 @@ public class CBattleUIManager : MonoBehaviour
             _enemyRankSprites == null ||
             _enemyRankSprites.Count != 2 ||
             _playerHealthPanel == null ||
-            _playerHealthFill == null
+            _playerHealthFill == null ||
+            _timePanel == null ||
+            _timeText == null
             )
         {
             CPrint.NullMessage(this);
@@ -180,6 +187,7 @@ public class CBattleUIManager : MonoBehaviour
         _subBackpack.SetActive(false);
         _gameoverPanel.SetActive(false);
         _itemDestroyPanel.SetActive(false);
+        _timePanel.SetActive(false);
     }
 
     private void OnDestroy()
@@ -222,6 +230,7 @@ public class CBattleUIManager : MonoBehaviour
 
     public void Update()
     {
+
         if (!_enemyHealthPanel.activeSelf)
         {
             return;
@@ -251,6 +260,20 @@ public class CBattleUIManager : MonoBehaviour
         CPrint.Ready(this);
     }
 
+    public void ShowTimer()
+    {
+        _timePanel.SetActive(true);
+    }
+    public void UpdateTime(int minutes, int seconds)
+    {
+        if (!_timePanel.activeSelf)
+        {
+            return;
+        }
+
+        _timeText.text = $"{minutes:D2}:{seconds:D2}";
+        
+    }
     public void ChangePlayerHealth(CPlayer player)
     {
         _playerHealthFill.fillAmount = Mathf.Clamp01((float)player.CurrentHealth / (float)player.MaxHealth);

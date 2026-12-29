@@ -27,8 +27,6 @@ public class CGameFlowManager : MonoBehaviour
     [Header("InputManager")]
     [SerializeField] private CInputManager _inputManager;
 
-    [Header("CMonsterFactory")]
-    [SerializeField] private CMonsterFactory _monsterFactory;
 
     [Header("FieldManager")]
     [SerializeField] private CFieldTileManager _fieldTileManager;
@@ -43,10 +41,9 @@ public class CGameFlowManager : MonoBehaviour
 
     #region Field
     private string _selectedCharacterId = "";
-    private int _round = 0;
-    private float _nextSpawnTime = 0f;
     private GameObject _playerPrefab;
     private CPlayer _player;
+    private float _time;
     #endregion
 
     private void Awake()
@@ -55,7 +52,6 @@ public class CGameFlowManager : MonoBehaviour
             _battleUIManager == null ||
             _followCamera == null ||
             _characters == null ||
-            _monsterFactory == null ||
             _fieldTileManager == null ||
             _characters == null ||
             _characters.Count != 3
@@ -65,10 +61,13 @@ public class CGameFlowManager : MonoBehaviour
             enabled = false;
             return;
         }
+
+        _time = 0;
     }
 
     private void Update()
     {
+        UpdateTime();
         ChangeState();
         ActiveState();
     }
@@ -113,7 +112,7 @@ public class CGameFlowManager : MonoBehaviour
             case EGameState.Character_Select_Wait:
                 break;
             case EGameState.PlayGame:
-                SpawnTest();
+                SpawnMonsters();
                 break;
             case EGameState.GameClear:
                 break;
@@ -121,86 +120,47 @@ public class CGameFlowManager : MonoBehaviour
                 break;
         }
     }
+
+    private void UpdateTime()
+    {
+        if (_gameState != EGameState.PlayGame)
+        {
+            return;
+        }
+
+        _time += Time.deltaTime;
+
+        int minutes = Mathf.FloorToInt(_time / 60f);
+        int seconds = Mathf.FloorToInt(_time % 60f);
+
+        _battleUIManager.UpdateTime(minutes, seconds);
+        CMonsterFactory.Instance.SetMonsterStatus(minutes);
+
+    }
+
     private void CheckBattleState()
     {
-        //TODO: 캐릭터가 죽었는지 체크
-        //TODO: 게임을 클리어하였는지 체크
-        //TODO: 라운드 클리어시 다음 라운드 처리
-
-
         if (_player.IsDead)
         {
             _gameState = EGameState.GameOver;
             _battleUIManager.ToggleGameOverPanel(true);
             Time.timeScale = 0f;
-
-        }
-    }
-    private void SpawnTest()
-    {
-        if (_nextSpawnTime > Time.time)
-        {
-            return;
         }
 
-        _nextSpawnTime = Time.time + 60f;
-
-        
-        for (int i = 0; i < 30; i++)
+        //TODO: 애니메이션 추가
+        if (CheckVictory())
         {
-            Vector3 spawnPos = _player.transform.position + new Vector3(Random.Range(-20f, 20f), 0, Random.Range(-20f, 20f));
-            bool spawnComplited = _monsterFactory.SpawnMonster(EEntityId.Goblin, spawnPos);
-            
-            // 재소환 시도
-            if (!spawnComplited)
-            {
-                i = i - 1;
-            }
+            _gameState = EGameState.GameClear;
+            Time.timeScale = 0f;
         }
-
-        for (int i = 0; i < 30; i++)
-        {
-            Vector3 spawnPos = _player.transform.position + new Vector3(Random.Range(-20f, 20f), 0, Random.Range(-20f, 20f));
-            bool spawnComplited = _monsterFactory.SpawnMonster(EEntityId.GoblinArcher, spawnPos);
-            
-            // 재소환 시도
-            if (!spawnComplited)
-            {
-                i = i - 1;
-            }
-        }
-        
-        for (int i = 0; i < 1; i++)
-        {
-            Vector3 spawnPos = _player.transform.position + new Vector3(Random.Range(-20f, 20f), 0, Random.Range(-20f, 20f));
-            bool spawnComplited = _monsterFactory.SpawnMonster(EEntityId.GoblinBerserker, spawnPos);
-            
-            // 재소환 시도
-            if (!spawnComplited)
-            {
-                i = i - 1;
-            }
-        }
-        
-        for (int i = 0; i < 1; i++)
-        {
-            Vector3 spawnPos = _player.transform.position + new Vector3(Random.Range(-20f, 20f), 0, Random.Range(-20f, 20f));
-            bool spawnComplited = _monsterFactory.SpawnMonster(EEntityId.GoblinKing, spawnPos);
-            
-            // 재소환 시도
-            if (!spawnComplited)
-            {
-                i = i - 1;
-            }
-        }
-        
     }
 
     private void CheckSaveData()
     {
+        //초기 구상 : 세이브 데이터가 있다면 건너뛰기
+        //하지만 기존 뱀서에선 세이브 데이터는 캐릭터 해금이나 골드밖에 없다고 합니다.
         if (false)
         {
-            //TODO: 세이브 데이터가 있다면 건너뛰기
             CPrint.Ready("Save Data");
             _gameState = EGameState.PlayGame;
             return;
@@ -270,9 +230,9 @@ public class CGameFlowManager : MonoBehaviour
         _followCamera.Initialize(Camera.main, prefab);
         _battleUIManager.Initialize(player);
         CMonsterManager.Instance.Initialize(prefab.transform);
-
+        CMonsterSpawner.Instance.Initialize(player);
         //4. 준비되었는지 검사
-        if (!player.IsReady || !_inputManager.IsReady || !_followCamera.IsReady || !_battleUIManager.IsReady || !CMonsterManager.Instance.IsReady)
+        if (!player.IsReady || !_inputManager.IsReady || !_followCamera.IsReady || !_battleUIManager.IsReady || !CMonsterManager.Instance.IsReady || !CMonsterSpawner.Instance.IsReady)
         {
             CPrint.NotReady("Managers");
             return;
@@ -284,18 +244,30 @@ public class CGameFlowManager : MonoBehaviour
         _player.OnChangedHealth += ChangedPlayerHealth;
         _fieldTileManager.Initialize(_player.transform);
         _gameState = EGameState.PlayGame;
-        NextRound();
+        _battleUIManager.ShowTimer();
         CPrint.Ready("Managers");
-    }
-
-    private void NextRound()
-    {
-        _round++;
-        _monsterFactory.SetRound(_round);
     }
 
     private void ChangedPlayerHealth(CPlayer player)
     {
         _battleUIManager.ChangePlayerHealth(player);
     }
+
+    // Play Game Monster Spawn
+    private void SpawnMonsters()
+    {
+        CMonsterSpawner.Instance.SpawnMonsterWave(_time);
+    }
+
+    // Check Victory
+    private bool CheckVictory()
+    {
+        if (_time > 600f && CMonsterManager.Instance.SpawnCount == 0)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
 }
