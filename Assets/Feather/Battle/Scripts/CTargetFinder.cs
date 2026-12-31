@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.UIElements;
+using static UnityEngine.GraphicsBuffer;
 
 
 public enum ETargetSelection
@@ -8,6 +10,8 @@ public enum ETargetSelection
     Farthest,       // 가장 먼 적
     Random,         // 무작위 적
     Player,         // 플레이어
+    Boss,           // 보스
+    Elite,          // 엘리트
 }
 public class CTargetFinder : MonoBehaviour
 {
@@ -35,10 +39,51 @@ public class CTargetFinder : MonoBehaviour
                 return FindRandom();
             case ETargetSelection.Player:
                 return MonsterManager.PlayerTr;
-                break;
+            case ETargetSelection.Boss:
+                return FindBoss();
+            case ETargetSelection.Elite:
+                return FindElite();
             default:
                 return null;
         }
+    }
+    private static Transform FindElite()
+    {
+        var monsters = MonsterManager.Monsters;
+
+        if (monsters.Count == 0)
+        {
+            return null;
+        }
+
+        for (int i = 0; i < monsters.Count; i++)
+        {
+            if (monsters[i].monster.MonsterTier == EMonsterTier.Elite)
+            {
+                return monsters[i].monsterTr;
+            }
+        }
+
+        return null;
+    }
+    private static Transform FindBoss()
+    {
+        var monsters = MonsterManager.Monsters;
+
+        if (monsters.Count == 0)
+        {
+            return null;
+        }
+
+        for (int i = 0; i < monsters.Count; i++)
+        {
+            if (monsters[i].monster.MonsterTier == EMonsterTier.Boss)
+            {
+                return monsters[i].monsterTr;
+            }
+        }
+
+        return null;
     }
     private static Transform FindRandom()
     {
@@ -78,7 +123,7 @@ public class CTargetFinder : MonoBehaviour
         Transform target = null;
         float nearDist = float.MaxValue;
 
-        for (int i = 0; i < monsters.Count;i++)
+        for (int i = 0; i < monsters.Count; i++)
         {
             float dist = Vector3.SqrMagnitude(position - monsters[i].monsterTr.position);
 

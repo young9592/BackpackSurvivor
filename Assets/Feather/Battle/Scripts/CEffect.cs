@@ -48,6 +48,11 @@ public class CEffect : MonoBehaviour
 
     [Header("Explosive Area Effect Id")]
     [SerializeField] private EEffectId _explosiveAreaEffectId;
+
+    [Header("Tile Delay")]
+    [SerializeField] private float _delay = 1f;
+    [SerializeField] private float _startHitTimeDelay = 0f;
+    [SerializeField] private int _maxHit = -1;
     #endregion
 
     #region Field
@@ -61,7 +66,8 @@ public class CEffect : MonoBehaviour
     // 피격된 개체인가?
     private HashSet<GameObject> _hitList = new();
     private float _nextTime = 0f;
-    private float _delay = 1f;
+    private float _startHitTime = 0f;
+    private int _currentHit = 0;
     private bool _isSpriteRenderer = false;
     #endregion
 
@@ -95,7 +101,9 @@ public class CEffect : MonoBehaviour
                     _targetPos = transform.position + dir * 100f + _offsetPos;
                     break;
                 case EEffectType.Tile:
-                    _nextTime = Time.time + _delay;
+                    _nextTime = Time.time + _delay + _startHitTimeDelay;
+                    _startHitTime = Time.time + _startHitTimeDelay;
+                    _currentHit = 0;
                     break;
                 case EEffectType.Buff:
                     break;
@@ -118,7 +126,9 @@ public class CEffect : MonoBehaviour
                     _targetPos = transform.position + dir * 100f + _offsetPos;
                     break;
                 case EEffectType.Tile:
-                    _nextTime = Time.time + _delay;
+                    _nextTime = Time.time + _delay + _startHitTimeDelay;
+                    _startHitTime = Time.time + _startHitTimeDelay;
+                    _currentHit = 0;
                     break;
                 case EEffectType.Buff:
                     break;
@@ -127,7 +137,6 @@ public class CEffect : MonoBehaviour
             }
         }
 
-        // TODO: 꼭 수정
         if (_fireContext.owner == EEffectOwner.Monster)
         {
             _targetLayerName = "Player";
@@ -155,13 +164,18 @@ public class CEffect : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerStay(Collider other)
     {
         switch (_effectContext.effectType)
         {
             case EEffectType.Projectile_Target:
             case EEffectType.Projectile_Direction:
+                break;
             case EEffectType.Tile:
+                if (_startHitTime > Time.time)
+                {
+                    return;
+                }
                 break;
             default:
                 return;
@@ -327,6 +341,16 @@ public class CEffect : MonoBehaviour
         }
 
         _nextTime = Time.time + _delay;
+
+        if (_maxHit != -1)
+        {
+            if (_maxHit <= _currentHit)
+            {
+                return;
+            }
+
+            _currentHit++;
+        }
         _hitList.Clear();
     }
 

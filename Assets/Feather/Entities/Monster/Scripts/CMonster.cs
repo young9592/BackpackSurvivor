@@ -130,7 +130,7 @@ public class CMonster : CEntity
     }
 
     // 오로지 애니메이션만 처리. 실제 작업은 AI에서 동작
-    public bool Attack(Transform playerTr)
+    public bool Attack(Transform playerTr, int animationIdx = 0)
     {
         if (_isDead)
         {
@@ -138,19 +138,7 @@ public class CMonster : CEntity
         }
 
         PlayerState nextState = PlayerState.ATTACK;
-        int index = 0;
-
-        switch (MonsterAI)
-        {
-            case EMonsterAI.Chaser:
-                index = 0;
-                break;
-            case EMonsterAI.Ranger:
-                index = 2;
-                break;
-            default:
-                break;
-        }
+        animationIdx = Mathf.Clamp(animationIdx, 0, 5);
 
         Vector3 dir = (playerTr.position - transform.position).normalized;
 
@@ -164,7 +152,7 @@ public class CMonster : CEntity
         }
 
         _currentState = nextState;
-        _spum.PlayAnimation(nextState, index);
+        _spum.PlayAnimation(nextState, animationIdx);
 
         return true;
     }

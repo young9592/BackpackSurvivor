@@ -21,4 +21,10 @@ MonoBehaviour:
   _prefab: {fileID: 4262385648237700872, guid: 84426899c51fd2e48bb058f7f9fd35de, type: 3}
   _monsterTier: 0
   _monsterAI: 3
-  _skills: []
+  _skills:
+  - fireStrategySO: {fileID: 11400000, guid: d4a3c6f2be18e394bb679aaa71d5e253, type: 2}
+    projectileCount: 1
+    projectileSpeed: 5
+    rangeDelay: 15
+    rangeDist: 10
+    animationIndex: 1
