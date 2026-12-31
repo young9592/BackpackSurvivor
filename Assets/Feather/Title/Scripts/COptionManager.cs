@@ -83,6 +83,7 @@ public class COptionManager : MonoBehaviour
 
     #region Property
     public static COptionManager Instance => _instance;
+    public GameOptionData GameOptionData => _gameOptionData;
     public bool OptionPanelOpen => _totalPanel.activeSelf;
     #endregion
 
@@ -217,7 +218,12 @@ public class COptionManager : MonoBehaviour
 
         _gameOptionData = newOptionData;
 
-        // TODO : 실제 저장이 되고 게임을 다시 실행하였을 때 데이터가 적용되어있어야 합니다.
+        SetMasterVolume();
+    }
+
+    private void SetMasterVolume()
+    {
+        AudioListener.volume = _masterSlider.value;
     }
 
     private void OnResetSetting()

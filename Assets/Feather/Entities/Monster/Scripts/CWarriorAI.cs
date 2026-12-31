@@ -1,13 +1,28 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class CWarriorAI : CMonsterAI
 {
     #region Field
-    private float _skillCoolTime = 0f;
-    private bool _isFiring = false;
+    private float[] _skillCoolTime;
+    private float[] _skillDist;
+    private int _useSkillIndex;
+    private float _nextTime = 0f;
+    private float _attackDelay = 3f;
     #endregion
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        _skillCoolTime = new float[_monster.MonsterDataSO.Skills.Count];
+        _skillDist = new float[_monster.MonsterDataSO.Skills.Count];
+
+        for (int i = 0; i < _skillDist.Length; i++)
+        {
+            float attackDist = _monster.MonsterDataSO.Skills[i].rangeDist * _monster.MonsterDataSO.Skills[i].rangeDist;
+            _skillDist[i] = attackDist;
+        }
+    }
 
     public override void ChangeState()
     {
@@ -19,26 +34,26 @@ public class CWarriorAI : CMonsterAI
         if (_player.IsDead)
         {
             _monsterState = EMonsterState.Idle;
-
+            return;
         }
 
         float targetDist = (_playerTr.position - transform.position).sqrMagnitude;
 
-        if (targetDist > _monster.MonsterDataSO.Skills[0].rangeDist)
+        if (_nextTime > Time.time)
         {
-            _monsterState = EMonsterState.Chase;
+            _monsterState = EMonsterState.Idle;
             return;
         }
 
-        if (_skillCoolTime > Time.time)
-        {
-            _monsterState = EMonsterState.Idle;
-        }
-        else
+        _monsterState = EMonsterState.Chase;
+
+        int randSkill = Random.Range(0, _skillDist.Length);
+
+        if (targetDist <= _skillDist[randSkill] && _skillCoolTime[randSkill] <= Time.time)
         {
             _monsterState = EMonsterState.Attack;
+            _useSkillIndex = randSkill;
         }
-
     }
     public override void ActiveState()
     {
@@ -59,19 +74,17 @@ public class CWarriorAI : CMonsterAI
                 _monster.Move(dir);
                 break;
             case EMonsterState.Attack:
-                if (_isFiring)
+                if (_skillCoolTime[_useSkillIndex] > Time.time)
                 {
                     return;
                 }
 
-                if (_skillCoolTime > Time.time)
+                if (_monster.Attack(_playerTr, _monster.MonsterDataSO.Skills[_useSkillIndex].animationIndex))
                 {
-                    return;
-                }
-
-                if (_monster.Attack(_playerTr))
-                {
-                    ShotArrow();
+                    if (_useSkillIndex == 0)
+                    {
+                        Slash();
+                    }
                 }
                 break;
             default:
@@ -79,11 +92,12 @@ public class CWarriorAI : CMonsterAI
         }
     }
 
-    public void ShotArrow()
+    private void Slash()
     {
         CSkillData skill = _monster.MonsterDataSO.Skills[0];
 
-        _skillCoolTime = Time.time + skill.rangeDist;
+        _skillCoolTime[0] = Time.time + skill.rangeDelay;
+        _nextTime = Time.time + _attackDelay;
 
         FireContext fireContext = new(EEffectOwner.Monster, transform, _monster.CurrentDamage, skill.projectileCount, skill.projectileSpeed);
         skill.fireStrategySO.Fire(fireContext);

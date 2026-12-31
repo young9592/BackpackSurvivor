@@ -28,6 +28,7 @@ public class CSkillData
     [SerializeField] public float projectileSpeed;
     [SerializeField] public float rangeDelay;
     [SerializeField] public float rangeDist;
+	[SerializeField] public int animationIndex;
 }
 
 [CreateAssetMenu(fileName = "CMonsterDataSO_", menuName = "Data/MonsterData")]

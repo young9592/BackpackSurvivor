@@ -16,6 +16,8 @@ public enum EEffectId
     Throw_Poison,
     Fog_Poison,
     Regeneration_Health,
+    Topdown_lightning,
+    Slash_Wind,
 }
 
 [System.Serializable]
@@ -129,29 +131,4 @@ public class CEffectFactory : MonoBehaviour
 
         spawnEffect.SetActive(true);
     }
-
-    /*
-    public void CreateBuffEffect(EEffectId id, FireContext fireContext, ETargetSelection selection, EffectContext effectContext, Vector3 pos, Vector3 rot = default, float lifeTime = 0f)
-    {
-        if (!_objectPools.TryGetValue(id, out CObjectPool pool))
-        {
-            CPrint.NotFind($"{id}");
-            return;
-        }
-
-        GameObject spawnEffect = pool.SpawnTargetObject(fireContext.ownerTr, lifeTime);
-
-        if (spawnEffect == null)
-        {
-            return;
-        }
-
-        if (spawnEffect.TryGetComponent(out CEffect effect))
-        {
-            effect.Initialize(fireContext, selection, effectContext);
-        }
-
-        spawnEffect.SetActive(true);
-    }
-    */
 }

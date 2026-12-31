@@ -26,4 +26,5 @@ MonoBehaviour:
     projectileCount: 1
     projectileSpeed: 5
     rangeDelay: 3
-    rangeDist: 15
+    rangeDist: 5
+    animationIndex: 0

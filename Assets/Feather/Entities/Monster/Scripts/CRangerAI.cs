@@ -1,3 +1,4 @@
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class CRangerAI : CMonsterAI
@@ -17,12 +18,14 @@ public class CRangerAI : CMonsterAI
         if (_player.IsDead)
         {
             _monsterState = EMonsterState.Idle;
-
+            return;
         }
 
         float targetDist = (_playerTr.position - transform.position).sqrMagnitude;
 
-        if (targetDist > _monster.MonsterDataSO.Skills[0].rangeDist)
+        float attackDist = _monster.MonsterDataSO.Skills[0].rangeDist * _monster.MonsterDataSO.Skills[0].rangeDist;
+
+        if (targetDist > attackDist)
         {
             _monsterState = EMonsterState.Chase;
             return;
@@ -67,7 +70,7 @@ public class CRangerAI : CMonsterAI
                     return;
                 }
 
-                if (_monster.Attack(_playerTr))
+                if (_monster.Attack(_playerTr, _monster.MonsterDataSO.Skills[0].animationIndex))
                 {
                     ShotArrow();
                 }
@@ -81,7 +84,7 @@ public class CRangerAI : CMonsterAI
     {
         CSkillData skill = _monster.MonsterDataSO.Skills[0];
 
-        _skillCoolTime = Time.time + skill.rangeDist;
+        _skillCoolTime = Time.time + skill.rangeDelay;
 
         FireContext fireContext = new(EEffectOwner.Monster, transform, _monster.CurrentDamage, skill.projectileCount, skill.projectileSpeed);
         skill.fireStrategySO.Fire(fireContext);

@@ -26,4 +26,11 @@ MonoBehaviour:
     projectileCount: 1
     projectileSpeed: 3
     rangeDelay: 2
-    rangeDist: 20
+    rangeDist: 5
+    animationIndex: 4
+  - fireStrategySO: {fileID: 11400000, guid: 2ae45df63f1cb1c4c9c0b4dd3c86229a, type: 2}
+    projectileCount: 1
+    projectileSpeed: 0
+    rangeDelay: 15
+    rangeDist: 5
+    animationIndex: 5
